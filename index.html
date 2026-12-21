@@ -151,11 +151,11 @@ const items=[],robots=[];
 function mkItem(type,x,z){const m=new T.Mesh(BG[type],BM[type]);scene.add(m);const it={m,type,st:'field',x,z,rad:type==='p'?.117:.15,init:false};m.position.set(x,it.rad,z);items.push(it);return it}
 // ---- robots (max 18 in)
 const PRE=[
- {name:'Dragatrons',col:0xa7adb4,acc:0x7bd82a,shape:'box',deco:'none',num:'10653',light:'red',align:true,cd:.22,sh:{acc:.92,apex:5.85},st:[3.8,5,1.9,3]},
- {name:'Static Eagles',col:0x15171a,acc:0xf2f2f2,shape:'box',deco:'tower',num:'15104',cd:.26,sh:{acc:.92,apex:5.85,turret:300},st:[4.6,3,2.2,2]},
- {name:'RoboDux',col:0x1fa24a,acc:0xc4cbd2,shape:'box',deco:'duck',num:'10255',cd:.2,sh:{acc:.92,apex:5.85,turret:270},st:[4.2,3,1.8,3]},
- {name:'Sonic Eagles',col:0xf2cf1d,acc:0x2e3236,shape:'box',deco:'none',num:'5957',light:true,align:true,cd:.286,sh:{acc:.92,apex:5.85,cone:12},st:[5,2,2.3,2]}];
-const mine={name:'Custom',col:0xb86bff,acc:0xffffff,shape:'box',deco:'none',st:[4.5,4,.9,0],drv:'Mecanum',cust:true,W:18,L:18,H:18,cap:4,ns:1,dbl:false,nectar:false,turret:true,dz:60,fast:true,h:5.85,pw:100,pa:92};
+ {name:'Dragatrons',col:0xa7adb4,acc:0x7bd82a,shape:'box',deco:'none',num:'10653',light:'red',align:true,cd:.22,sh:{acc:.92,apex:4.5,power:105},st:[3.8,5,1.9,3]},
+ {name:'Static Eagles',col:0x15171a,acc:0xf2f2f2,shape:'box',deco:'tower',num:'15104',cd:.26,sh:{acc:.92,apex:4.5,power:105,turret:300},st:[4.6,3,2.2,2]},
+ {name:'RoboDux',col:0x1fa24a,acc:0xc4cbd2,shape:'box',deco:'duck',num:'10255',cd:.2,sh:{acc:.92,apex:4.5,power:105,turret:270},st:[4.2,3,1.8,3]},
+ {name:'Sonic Eagles',col:0xf2cf1d,acc:0x2e3236,shape:'box',deco:'none',num:'5957',light:true,align:true,cd:.286,sh:{acc:.92,apex:4.5,power:105,cone:12},st:[5,2,2.3,2]}];
+const mine={name:'Custom',col:0xb86bff,acc:0xffffff,shape:'box',deco:'none',st:[4.5,4,.9,0],drv:'Mecanum',cust:true,W:18,L:18,H:18,cap:4,ns:1,dbl:false,nectar:false,turret:true,dz:60,fast:true,h:4.5,pw:105,pa:92};
 let startZ=3.05,spotName='Audience side';const SPOTS={'Audience side':3.05,'Audience corner':4.5,'Center':.6,'Rear-middle':-1.2};
 function build(p){const mul=p.drv==='6WD Tank'?1.08:p.drv==='Omni 2+2'?1.04:1,cu=p.cust;
  return{name:p.name,col:p.col,acc:p.acc,shape:p.shape,deco:p.deco,num:p.num,light:p.light,cust:cu,W:p.W&&Math.min(18,p.W),L:p.L&&Math.min(18,p.L),H:p.H&&Math.min(18,p.H),drv:p.drv,ns:p.ns,dbl:p.dbl,nectar:p.nectar,
@@ -376,7 +376,7 @@ const INTRO=`<h1>BIOBUZZ SIM</h1><p>A fan-made sim of the FIRST Tech Challenge 2
 <p>Load the upward cell to its tip point (0 nectar needs 8 pollen, 1 needs 6-7, 2 needs 5, 3 needs 3, 4 needs 1-2, 5 needs none) to tip the hive for 20 points. Balls only score through the front opening of the raised cell, so line up in front of it; each tip lets your alliance bring in one nectar. Flowers unlock with 1:00 left. Finish in your loading zone (the taped corner by your alliance area) to park. Auto is 30 seconds, then a 3-second transition and 2 minutes of teleop.</p>`;
 let sel=0,prev=null,car=[],plus=null,ring=null,envName='gym';
 const customs=[],hx=n=>'#'+n.toString(16).padStart(6,'0'),selBot=()=>sel<4?PRE[sel]:(customs[sel-4]||PRE[0]);
-const newCustom=()=>({name:'Custom '+(customs.length+1),col:0xb86bff,acc:0xffffff,shape:'box',deco:'none',st:[4.5,4,.9,0],drv:'Mecanum',cust:true,al:'r',W:18,L:18,H:18,cap:4,ns:1,dbl:false,nectar:false,turret:true,dz:60,fast:true,h:5.85,pw:100,pa:92});
+const newCustom=()=>({name:'Custom '+(customs.length+1),col:0xb86bff,acc:0xffffff,shape:'box',deco:'none',st:[4.5,4,.9,0],drv:'Mecanum',cust:true,al:'r',W:18,L:18,H:18,cap:4,ns:1,dbl:false,nectar:false,turret:true,dz:60,fast:true,h:4.5,pw:105,pa:92});
 const setOv=c=>{$('ov').className=c||'';$('ov').style.display='flex'};
 function setEnv(n){envName=n;ENV.gym.forEach(o=>o.visible=n==='gym');ENV.space.forEach(o=>o.visible=n==='space');scene.background=new T.Color(n==='gym'?0xcdbfa6:0x01020a);scene.fog=n==='gym'?new T.Fog(0xcdbfa6,45,95):null}
 function toggleView(){cm=cm==='pov'?'cast':'pov'}
