@@ -46,33 +46,33 @@ body{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-he
 .slider-label{font-size:8px;line-height:1.7}.slider-value{color:#f2c230;text-align:right;font-size:9px;font-variant-numeric:tabular-nums}.slider-unit{font-size:8px;color:#b8c0c8}
 .prematch{margin:14px 0;padding:12px;border:2px solid #c8961a;background:#1b232c}.prematch h2,.auto-builder h2{font-size:10px;color:#f2c230;margin:4px 0 10px}.setup-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.setup-fields label{display:grid;gap:5px;min-width:0}.setup-fields select{width:100%}.auto-builder{border-top:1px solid #806019;padding-top:10px}.auto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.auto-grid select{width:100%;min-width:0;font-size:8px!important}.auto-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.auto-actions button{margin:3px 4px 3px 0;font-size:8px!important;padding:8px!important}.match-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.match-actions button{margin:3px 4px 5px 0}
 .auto-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.auto-toolbar button{font-size:8px!important;padding:8px!important;margin:2px 3px 5px 0}.auto-toolbar button.active{background:#fff0a8;color:#16181c;outline:2px solid #f2c230;outline-offset:2px}.auto-board{width:100%;display:flex;justify-content:center;margin:8px 0}.auto-board canvas{position:static;display:block;width:min(100%,420px);height:auto;aspect-ratio:1;border:2px solid #806019;background:#202a35;touch-action:none;cursor:crosshair}.auto-status{font-size:8px;line-height:1.8;color:#fff0a8;padding:7px;background:#202a35;border:1px solid #49515a}.auto-shot-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.auto-shot-chip{font-size:7px;color:#16181c;background:#f2c230;padding:6px 8px;border:1px solid #fff0a8}.auto-help{font-size:8px!important;color:#b8c0c8}.auto-legacy{margin-top:10px}.auto-legacy .auto-grid{margin-top:8px}
-/* Match the chunky pixel arcade type shown in the reference image. */
-html,body,body *{font-family:'Press Start 2P','Courier New',monospace!important}
-button,input,select,textarea{font-family:'Press Start 2P','Courier New',monospace!important}
 @media(max-width:560px){#card{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:16px 14px}.slider-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.slider-row input[type=range]{grid-column:1/-1;grid-row:2}.slider-value{grid-column:2;grid-row:1}.slider-unit{display:none}.setup-fields,.auto-grid{grid-template-columns:1fr}#ov.side #card{max-width:calc(100vw - 20px)}}
 #bot{font-size:8px;border-radius:0;border:3px solid #c8961a}#toast{font-size:11px}
 .blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
 #btns{position:absolute;right:10px;bottom:10px;display:none;gap:6px}
-/* Touch driving controls are enabled only on phone/tablet style devices. */
-#touchControls{display:none;position:absolute;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;z-index:8;pointer-events:none;align-items:flex-end;justify-content:space-between;padding:0 14px;gap:12px;touch-action:none}
-.touch-stick-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:auto}
-.touch-caption{font-size:7px;color:#fff0a8;text-shadow:0 2px 4px #000}
-.touch-stick{width:clamp(104px,25vw,142px);height:clamp(104px,25vw,142px);border:3px solid #fff0a8;background:#16181cbb;box-shadow:0 0 0 3px #c8961a;position:relative;border-radius:50%;touch-action:none}
-.touch-knob{position:absolute;left:50%;top:50%;width:42%;height:42%;transform:translate(-50%,-50%);border:3px solid #fff0a8;background:#f2c230dd;border-radius:50%;pointer-events:none}
-.touch-actions{display:flex;flex-direction:column;gap:10px;pointer-events:auto;align-items:center}
-.touch-action{width:clamp(76px,19vw,104px);height:clamp(48px,12vw,64px);padding:5px!important;margin:0!important;font-size:8px!important;line-height:1.5;border:3px solid #fff0a8!important;box-shadow:0 4px 0 #c8961a;border-radius:0!important;touch-action:none;user-select:none;-webkit-user-select:none}
-.touch-action.active{background:#fff0a8;transform:translateY(2px)}
-@media (pointer:coarse) and (hover:none){#touchControls{display:flex}#bot{bottom:calc(env(safe-area-inset-bottom,0px) + 142px);font-size:7px;padding:6px 8px}#btns{bottom:calc(env(safe-area-inset-bottom,0px) + 145px)}#hud{transform:translateX(-50%) scale(.82);transform-origin:top center}}
-
+#mobileControls{position:fixed;inset:0;z-index:20;display:none;pointer-events:none;touch-action:none;font-family:'Press Start 2P',monospace}
+#mobileControls .stick{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:clamp(104px,25vw,142px);height:clamp(104px,25vw,142px);border:3px solid #c8961a;background:rgba(22,24,28,.62);border-radius:50%;pointer-events:auto;touch-action:none;box-shadow:0 0 0 3px #16181c}
+#mobileControls #moveStick{left:18px}#mobileControls #turnStick{right:18px}
+#mobileControls .knob{position:absolute;width:42%;height:42%;left:29%;top:29%;border-radius:50%;background:#f2c230;border:3px solid #fff0a8;box-shadow:0 3px 0 #806019;pointer-events:none}
+#mobileControls .sticklabel{position:absolute;left:0;right:0;top:-22px;text-align:center;color:#fff0a8;font-size:7px;text-shadow:0 2px 4px #000}
+#mobileActions{position:absolute;right:clamp(132px,31vw,180px);bottom:calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+#mobileActions button{font:8px 'Press Start 2P',monospace;width:clamp(76px,18vw,104px);min-height:48px;padding:8px 4px;margin:0;border:3px solid #fff0a8;border-radius:0;background:#f2c230;color:#16181c;box-shadow:0 4px 0 #806019;touch-action:none}
+#mobileActions button.active{background:#fff0a8;transform:translateY(2px);box-shadow:0 2px 0 #806019}
+@media (pointer:coarse){#mobileControls.enabled{display:block}}
+@media(max-width:420px){#mobileActions{right:calc(18px + 104px + 10px)}#mobileControls .stick{width:104px;height:104px}#mobileActions button{width:72px;min-height:44px;font-size:7px}}
+#portraitNotice{display:none;position:fixed;inset:0;z-index:50;background:#16181c;color:#fff0a8;align-items:center;justify-content:center;text-align:center;padding:28px;font:10px/2 'Press Start 2P',monospace;border:8px solid #c8961a}
+@media (pointer:coarse) and (orientation:landscape){#portraitNotice{display:flex}}
+@media (pointer:coarse) and (orientation:portrait){#hud{transform:translateX(-50%) scale(.82);transform-origin:top center}#bot{font-size:7px;max-width:42vw;padding:7px}#toast{max-width:90vw;font-size:9px}}
 #ov.side{background:none;pointer-events:none;align-items:flex-end;justify-content:flex-start;padding-left:0}#ov.side #card{pointer-events:auto;max-width:380px;max-height:78vh;margin:10px}
 </style></head><body>
 <div id="hud"><div id="sr">0</div><div id="mid"><b id="ph">READY</b><span id="tm">2:30</span></div><div id="sb">0</div></div>
 <div id="toast"></div>
 <div id="btns"><button class="g" id="bv">View</button><button class="g" id="bp">Pause</button><button class="g" id="bq">Home</button></div>
-<div id="touchControls" aria-label="Touch driving controls">
- <div class="touch-stick-wrap"><div class="touch-stick" id="moveStick" aria-label="Movement joystick"><div class="touch-knob" id="moveKnob"></div></div><div class="touch-caption">MOVE</div></div>
- <div class="touch-actions"><button class="touch-action" id="touchIntake" type="button">INTAKE</button><button class="touch-action" id="touchShoot" type="button">SHOOT</button></div>
- <div class="touch-stick-wrap"><div class="touch-stick" id="turnStick" aria-label="Turning joystick"><div class="touch-knob" id="turnKnob"></div></div><div class="touch-caption">TURN</div></div>
+<div id="portraitNotice">PLEASE TURN YOUR PHONE<br><br>TO PORTRAIT MODE</div>
+<div id="mobileControls" aria-label="Touch driving controls">
+ <div id="moveStick" class="stick"><span class="sticklabel">MOVE</span><div class="knob"></div></div>
+ <div id="turnStick" class="stick"><span class="sticklabel">TURN</span><div class="knob"></div></div>
+ <div id="mobileActions"><button id="mobileIntake" type="button">INTAKE</button><button id="mobileShoot" type="button">SHOOT</button></div>
 </div>
 <div id="bot">Carrying (hold J to intake)<div id="dots"></div>Hive cell<div id="bar"><i></i></div></div>
 <div id="ov"><div id="card"></div></div>
@@ -235,7 +235,7 @@ function mkRobot(t,z,human,cfg){const g=new T.Group(),w=(cfg.W||(cfg.shape==='wi
  scene.add(g);const s=t==='r'?-1:1;
  return{m:g,t,human,x:s*(6-rad),z,sx:s*(6-rad),sz:z,vx:0,vz:0,a:t==='r'?Math.PI/2:-Math.PI/2,carry:[],cd:0,tk:0,left:false,autoPark:false,endPark:false,sp:cfg.sp,k:cfg.k,pr:cfg.pr,plr:cfg.plr,cap:cfg.cap,cdv:cfg.cdv,rng:cfg.rng,name:cfg.name,num:cfg.num,align:cfg.align,sh:cfg.sh,fd:dp/2+.03,fw:w*.43,rad,ns,mz,dbl:!!cfg.dbl,nectar:cfg.num==='5957'||!!cfg.nectar}}
 // ---- state
-let phase='menu',tl=0,toastT=0,unl=false,practiceElapsed=0;const keys={};
+let phase='menu',tl=0,toastT=0,unl=false,practiceElapsed=0;const keys={};const touchDrive={x:0,y:0,turn:0,intake:false,shoot:false};
 let autoPlan={path:[],shots:[]},autoTool='draw',autoDrawing=false;
 const d=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const inZone=r=>r.t==='r'?(r.x<-4.3&&r.z<-1.4):(r.x>4.3&&r.z>1.4);  // loading zone, partially inside
@@ -249,7 +249,7 @@ function reset(){
  robots.push(mkRobot(pal,startZ*sgn,true,build(B)));
  if(mode!=='solo')robots.push(mkRobot(pal,(startZ>3.8?3.05:startZ>2?4.5:3.05)*sgn,false,bd(0)),mkRobot(opal,-3.05*sgn,false,bd(1)),mkRobot(opal,-4.5*sgn,false,bd(2)));
  robots.forEach(r=>{if(r.sh&&!r.sh.custom)r.sh=Object.assign({},r.sh,{acc:.9+Math.random()*.05});r.ps=0;r.pt=0;if(!r.human){r.role=(r.num==='10653'||r.num==='10255')?'cycler':'defender';r.autoP=FIN[r.num]}});
- robots[0].auto=mode!=='solo'&&((autoPlan.path.length>1)||prog.some(x=>x&&x!=='none'));robots[0].ps=0;robots[0].pt=0;robots.forEach(r=>{r.autoPathInit=false;r.autoPathDist=0;r.autoShotIndex=0;r.autoShotHold=false;r.autoShotWait=0;r.autoStuckTime=0;r.autoRecover=0});robots.forEach(addBot);
+ robots[0].auto=mode!=='solo'&&((autoPlan.path.length>1)||prog.some(x=>x&&x!=='none'));robots[0].ps=0;robots[0].pt=0;robots.forEach(r=>{r.autoPathInit=false;r.autoPathDist=0;r.autoShotIndex=0;r.autoShotHold=false;r.autoShotWait=0});robots.forEach(addBot);
  robots.forEach(r=>{for(let i=0;i<Math.min(4,r.cap);i++){const it=mkItem('p',0,0);it.st='carried';r.carry.push(it)}});
  flowers.forEach(f=>{f.stack=[];for(let i=0;i<4;i++){const it=mkItem('p',f.x,f.z);it.st='flower';it.init=true;f.stack.push(it)}layF(f)});
  gardens.forEach(g=>{const s=Math.sign(g.x);for(let i=0;i<4;i++)mkItem('p',s*(5.88-i*.25),-s*5.88)});
@@ -332,8 +332,8 @@ function tip(h){if(h.tipping)return;h.tipping=true;h.tp=0;h.dumped=false;h.roll=
 function step(dt){
  for(const r of robots){r.cd-=dt;
   if(phase==='auto'||phase==='tele'){
-   if(r.human&&!(phase==='auto'&&r.auto)){let ix=(keys.KeyD?1:0)-(keys.KeyA?1:0),iy=(keys.KeyW?1:0)-(keys.KeyS?1:0);const g=pad();if(g){ix+=dead(g.axes[0]);iy-=dead(g.axes[1])}ix+=touchMove.x;iy+=touchMove.y;
-   r.a+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0)-(g?dead(g.axes[2]):0)+touchTurn)*6*dt;{const sg=r.t==='r'?1:-1;drive(r,cm==='pov'?iy*sg:ix,cm==='pov'?ix*sg:-iy,r.sp,dt,true)}r.intake=keys.KeyJ||!!(g&&g.buttons[6]&&g.buttons[6].pressed)||touchIntake;if(r.align&&(keys.Space||(g&&g.buttons[7]&&g.buttons[7].pressed)||touchShoot))alignFire(r,dt);else if(!r.align&&(keys.Space||touchShoot))launch(r)}
+   if(r.human&&!(phase==='auto'&&r.auto)){let ix=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touchDrive.x,iy=(keys.KeyW?1:0)-(keys.KeyS?1:0)+touchDrive.y;const g=pad();if(g){ix+=dead(g.axes[0]);iy-=dead(g.axes[1])}
+   r.a+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0)-(g?dead(g.axes[2]):0)+touchDrive.turn)*6*dt;{const sg=r.t==='r'?1:-1;drive(r,cm==='pov'?iy*sg:ix,cm==='pov'?ix*sg:-iy,r.sp,dt,true)}r.intake=keys.KeyJ||touchDrive.intake||!!(g&&g.buttons[6]&&g.buttons[6].pressed);if(r.align&&(keys.Space||touchDrive.shoot||(g&&g.buttons[7]&&g.buttons[7].pressed)))alignFire(r,dt)}
    else if(r.human)runProg(r,dt);else if(phase==='auto'&&r.autoP)runProg(r,dt,r.autoP);else ai(r,dt);
    if(phase==='auto'&&Math.abs(r.x)<5)r.left=true;
    collect(r,dt)}
@@ -357,7 +357,7 @@ function step(dt){
   
   
 }
-function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta());
+function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta());updateMobileControls();
  if(paused){rig(dt);updateArc();rend.render(scene,cam);return}
  if(phase!=='menu'&&phase!=='end'){tl-=dt;if(mode==='solo'&&phase==='tele'){tl=9999;practiceElapsed+=dt;}
   if(phase==='count'&&tl<=0){if(mode==='solo'){phase='tele';tl=9999;unl=true;release('r',9);release('b',9);toast('Practice mode: no time limit');tone(440,.9)}else{phase='auto';tl=30;toast('GO!');tone(440,.9)}}
@@ -376,14 +376,13 @@ const ACT=['Wait 1s','Forward 2 ft','Back 2 ft','Strafe left 2 ft','Strafe right
  PROG15104=['Go to hive range','Launch all','Collect nearest ball','Go to hive range','Launch all','Collect nearest ball','Launch all','Park in loading zone'];
 function autoRouteMetrics(points){const cum=[0];for(let i=1;i<points.length;i++)cum.push(cum[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].z-points[i-1].z));return{cum,total:cum[cum.length-1]||0}}
 function autoRoutePoint(points,cum,distance){if(!points.length)return{x:0,z:0};if(points.length===1)return points[0];const d0=Math.max(0,Math.min(cum[cum.length-1],distance));let i=1;while(i<cum.length-1&&cum[i]<d0)i++;const span=cum[i]-cum[i-1],t=span>0?(d0-cum[i-1])/span:0;return{x:points[i-1].x+(points[i].x-points[i-1].x)*t,z:points[i-1].z+(points[i].z-points[i-1].z)*t}}
-function autoProjectProgress(points,cum,x,z,minD,maxD){let bestD=minD,bestErr=Infinity;for(let i=1;i<points.length;i++){const seg=cum[i]-cum[i-1];if(seg<1e-5)continue;const lo=Math.max(0,(minD-cum[i-1])/seg),hi=Math.min(1,(maxD-cum[i-1])/seg);if(lo>hi)continue;const ax=points[i-1].x,az=points[i-1].z,dx=points[i].x-ax,dz=points[i].z-az,t=Math.max(lo,Math.min(hi,((x-ax)*dx+(z-az)*dz)/(seg*seg))),ex=ax+dx*t-x,ez=az+dz*t-z,err=ex*ex+ez*ez;if(err<bestErr){bestErr=err;bestD=cum[i-1]+seg*t}}return bestD}
-function autoWorldRoute(r){const sign=r.t==='r'?1:-1,first=autoPlan.path[0]||autoStartPoint();if(!r.autoPathInit){r.autoPathOffsetX=r.x-first.x*sign;r.autoPathOffsetZ=r.z-first.z*sign;r.autoPathDist=0;r.autoShotIndex=0;r.autoShotHold=false;r.autoShotWait=0;r.autoLastX=r.x;r.autoLastZ=r.z;r.autoStuckTime=0;r.autoRecover=0;r.autoRecoverSide=0;r.autoPathInit=true}return autoPlan.path.map(p=>({x:p.x*sign+r.autoPathOffsetX,z:p.z*sign+r.autoPathOffsetZ}))}
+function autoWorldRoute(r){const sign=r.t==='r'?1:-1,first=autoPlan.path[0]||autoStartPoint();if(!r.autoPathInit){r.autoPathOffsetX=r.x-first.x*sign;r.autoPathOffsetZ=r.z-first.z*sign;r.autoPathDist=0;r.autoShotIndex=0;r.autoShotHold=false;r.autoShotWait=0;r.autoLastX=r.x;r.autoLastZ=r.z;r.autoPathInit=true}return autoPlan.path.map(p=>({x:p.x*sign+r.autoPathOffsetX,z:p.z*sign+r.autoPathOffsetZ}))}
 const AUTO_DRAWN_SPEED=.68; // Hand-drawn routes run at 68% of configured top speed.
 // A hive is considered UP for an alliance only in its starting scoring orientation.
 // Red's opening points +Z and Blue's opening points -Z; after tipping, h.up flips.
 function hiveIsUpForAuto(team){const h=hives[team],homeUp=team==='r'?1:-1;return !!h&&!h.tipping&&h.up===homeUp}
 function runDrawnAuton(r,dt){const points=autoWorldRoute(r);if(points.length<2){drive(r,0,0,0,dt,true);return}const metric=autoRouteMetrics(points);if(metric.total<.12){drive(r,0,0,0,dt,true);return}
- const moved=Math.hypot(r.x-r.autoLastX,r.z-r.autoLastZ);if(Number.isFinite(moved)){const projected=autoProjectProgress(points,metric.cum,r.x,r.z,Math.max(0,r.autoPathDist-.12),metric.total);r.autoPathDist=Math.max(r.autoPathDist,Math.min(metric.total,projected));}r.autoLastX=r.x;r.autoLastZ=r.z;
+ const moved=Math.hypot(r.x-r.autoLastX,r.z-r.autoLastZ);if(Number.isFinite(moved))r.autoPathDist=Math.min(metric.total,r.autoPathDist+moved);r.autoLastX=r.x;r.autoLastZ=r.z;
  const shots=(autoPlan.shots||[]).slice().sort((a,b)=>a-b);let nextShot=shots[r.autoShotIndex];
  // If the robot reaches a shot marker while its alliance hive is tipped/down,
  // skip that marker without stopping and keep following the drawn path.
@@ -399,12 +398,12 @@ function runDrawnAuton(r,dt){const points=autoWorldRoute(r);if(points.length<2){
    if(dist>.2){r.intake=true;faceTo(r,mark,dt);drive(r,mark.x-r.x,mark.z-r.z,r.sp*AUTO_DRAWN_SPEED,dt,true)}
    else{drive(r,0,0,0,dt,true);r.intake=false;r.autoShotWait+=dt;const h=hives[r.t],cell=cellPos(h);faceTo(r,cell,dt);let err=Math.atan2(cell.x-r.x,cell.z-r.z)-r.a;err=Math.atan2(Math.sin(err),Math.cos(err));
     // Aim at the live opening position, not a fixed field direction.
-    if(Math.abs(err)<.12&&r.cd<=0){if(launch(r)){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}else if(r.autoShotWait>5){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}}
-    else if(r.autoShotWait>5){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}
+    if(Math.abs(err)<.12&&r.cd<=0){if(launch(r)){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}else if(r.autoShotWait>1.25){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}}
+    else if(r.autoShotWait>3){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}
    }
   }
  }
- if(!r.autoShotHold){r.intake=true;if(r.autoPathDist>=metric.total-.08){drive(r,0,0,0,dt,true);r.intake=false;r.autoStuckTime=0}else{const target=autoRoutePoint(points,metric.cum,Math.min(metric.total,r.autoPathDist+.42)),dx=target.x-r.x,dz=target.z-r.z,desired=Math.hypot(dx,dz),actual=Math.hypot(r.vx||0,r.vz||0);if(desired>.32&&moved<.012&&actual<.22)r.autoStuckTime=(r.autoStuckTime||0)+dt;else r.autoStuckTime=Math.max(0,(r.autoStuckTime||0)-dt*1.8);if(r.autoRecover>0)r.autoRecover=Math.max(0,r.autoRecover-dt);if(r.autoStuckTime>.65&&r.autoRecover<=0){r.autoRecover=.6;r.autoRecoverSide=(r.autoRecoverSide||1)*-1;r.autoStuckTime=0}if(r.autoRecover>0){const len=desired||1,nx=-dz/len,nz=dx/len,side=r.autoRecoverSide||1;drive(r,dx+nx*side*1.25,dz+nz*side*1.25,r.sp*AUTO_DRAWN_SPEED,dt,true)}else{faceTo(r,target,dt);drive(r,dx,dz,r.sp*AUTO_DRAWN_SPEED,dt,true)}if(r.autoStuckTime>1.8){r.autoPathDist=Math.min(metric.total,r.autoPathDist+.32);r.autoStuckTime=0}}}
+ if(!r.autoShotHold){r.intake=true;if(r.autoPathDist>=metric.total-.08){drive(r,0,0,0,dt,true);r.intake=false}else{const target=autoRoutePoint(points,metric.cum,Math.min(metric.total,r.autoPathDist+.28));faceTo(r,target,dt);drive(r,target.x-r.x,target.z-r.z,r.sp*AUTO_DRAWN_SPEED,dt,true)}}
  r.autoLastX=r.x;r.autoLastZ=r.z;
 }
 function runProg(r,dt,arr){if(!arr&&autoPlan.path.length>1){runDrawnAuton(r,dt);return}let a=(arr||prog).filter(x=>x&&x!=='none')[r.ps];const h=hives[r.t],s=r.t==='r'?-1:1;if(arr&&phase==='auto'&&tl<6)a='Park in loading zone';
@@ -486,7 +485,7 @@ function quitGame(){paused=false;$('bp').textContent='Pause';showMode()}
 function pads(){const g=pad();if(!g||(phase!=='auto'&&phase!=='tele'))return;const b=i=>g.buttons[i]&&g.buttons[i].pressed,p=robots[0],a=b(7)||b(0),c=b(2)||b(1),y=b(3);
  if(a&&!gl.a&&!p.align)launch(p);if(c&&!gl.c)place(p);if(y&&!gl.y)toggleView();gl.a=a;gl.c=c;gl.y=y}
 function rig(dt){const mp=phase==='menu',pov=cm==='pov'&&!mp&&phase!=='end',k=Math.min(1,dt*3),me=robots[0],sg=me&&me.t==='b'?-1:1;
- cam.position.lerp(mp?V(0,6.5,10.5):pov?V(-9.3*sg,3.6,0):V(0,15.5,13.5),k);look.lerp(mp?V(0,.9,3.2):pov?V(0,.5,0):V(0,0,.6),Math.min(1,dt*6));
+ const mobileCast=matchMedia('(pointer:coarse)').matches&&['count','auto','trans','tele'].includes(phase);if(mobileCast)cm='cast';cam.position.lerp(mp?V(0,6.5,10.5):pov?V(-9.3*sg,3.6,0):mobileCast?V(0,11.8,10.8):V(0,15.5,13.5),k);look.lerp(mp?V(0,.9,3.2):pov?V(0,.5,0):mobileCast?V(0,.7,.3):V(0,0,.6),Math.min(1,dt*6));
  cam.lookAt(look);  // always aim at the field
  const f=(pov?62:48)+(cam.aspect<1.4?20:0);if(Math.abs(cam.fov-f)>.1){cam.fov+=(f-cam.fov)*k;cam.updateProjectionMatrix()}
  const t=clock.elapsedTime;crowd.forEach((c,i)=>c.position.y=c.userData.y+(phase==='tele'||phase==='auto'?Math.abs(Math.sin(t*4+i*1.7))*.12:0))}
@@ -556,6 +555,13 @@ function renderEditor(el,cur,onChange){const cust=!!cur.cust,o=(a,v)=>a.map(x=>'
   bind('nsh',t=>cur.ns=+t.value);bind('tur',t=>cur.turret=t.value==='Yes',1);bind('fst',t=>cur.fast=t.value==='Fast');bind('dz',t=>cur.dz=+t.value);bind('hh',t=>cur.h=+t.value);bind('pw',t=>cur.pw=+t.value);bind('pa',t=>cur.pa=+t.value);
   bind('nec',t=>cur.nectar=t.checked);bind('col',t=>cur.col=parseInt(t.value.slice(1),16));bind('dec',t=>cur.deco=t.value)}}
 function drawBee(){const c=$('bee').getContext('2d'),S=['.W.....W.','..W...W..','..KKKKK..','.YKYKYKY.','YYKYKYKYY','.YKYKYKY.','..KYKYK..'],C={W:'#fff0a8',K:'#16181c',Y:'#f2c230'};S.forEach((r,y)=>[...r].forEach((p,x)=>{if(C[p]){c.fillStyle=C[p];c.fillRect(x*6+6,y*6+6,6,6)}}))}
+function updateMobileControls(){const el=$('mobileControls');if(!el)return;const coarse=matchMedia('(pointer:coarse)').matches,active=coarse&&!paused&&['count','auto','trans','tele'].includes(phase);el.classList.toggle('enabled',active);if(active&&screen.orientation&&screen.orientation.lock&&screen.orientation.type!=='portrait-primary'){screen.orientation.lock('portrait').catch(()=>{});}}
+function bindTouchStick(id,axis){const el=$(id),knob=el.querySelector('.knob');let pid=null;function move(e){const b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,lim=b.width*.31,dx=e.clientX-cx,dy=e.clientY-cy;let x,y;if(axis==='turn'){x=Math.max(-1,Math.min(1,dx/lim));y=0;knob.style.transform=`translate(${x*lim}px,0px)`;touchDrive.turn=x}else{const d=Math.hypot(dx,dy),n=Math.min(1,d/lim);x=d?dx/d*n:0;y=d?dy/d*n:0;knob.style.transform=`translate(${x*lim}px,${y*lim}px)`;touchDrive.x=x;touchDrive.y=-y}}
+ function end(e){if(pid!==null&&e.pointerId!==pid)return;pid=null;knob.style.transform='';if(axis==='move'){touchDrive.x=0;touchDrive.y=0}else touchDrive.turn=0}
+ el.addEventListener('pointerdown',e=>{if(!$('mobileControls').classList.contains('enabled'))return;e.preventDefault();pid=e.pointerId;el.setPointerCapture(pid);move(e)});el.addEventListener('pointermove',e=>{if(e.pointerId===pid){e.preventDefault();move(e)}});el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
+bindTouchStick('moveStick','move');bindTouchStick('turnStick','turn');
+function bindTouchButton(id,key){const el=$(id),set=v=>{touchDrive[key]=v;el.classList.toggle('active',v)};el.addEventListener('pointerdown',e=>{if(!$('mobileControls').classList.contains('enabled'))return;e.preventDefault();el.setPointerCapture(e.pointerId);set(true);if(key==='shoot'){const r=robots[0];if(r&&!r.align)launch(r)}});['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>set(false)));}
+bindTouchButton('mobileIntake','intake');bindTouchButton('mobileShoot','shoot');
 function showTitle(){phase='menu';$('ov').style.display='flex';
  $('card').innerHTML=`<canvas id="bee" width="66" height="54" style="position:static;width:132px;height:108px"></canvas><h1>BIOBUZZ SIM</h1><p>Realistic BioBuzz sim where you can create new bots or play with preset bots.</p><p class="blink">PRESS ANY BUTTON TO CONTINUE</p>`;drawBee();
  const gpi=setInterval(()=>{const g=pad();if(g&&g.buttons.some(b=>b.pressed))go()},100),go=()=>{clearInterval(gpi);removeEventListener('keydown',go);removeEventListener('pointerdown',go);showMode()};
@@ -565,12 +571,6 @@ function showMode(){phase='menu';mode='full';clearCar();setOv('');robots.forEach
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;mode=m==='cust'?'full':m;if(m==='cust')showBuild(newCustom(),true);else showSelect()});
  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=e=>setEnv(e.currentTarget.dataset.e))}
 
-const touchMove={x:0,y:0};let touchTurn=0,touchIntake=false,touchShoot=false;
-function bindStick(id,knobId,kind){const base=$(id),knob=$(knobId);if(!base||!knob)return;let active=null;function update(e){const b=base.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,lim=b.width*.34,dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy)||1,k=Math.min(1,lim/len),nx=dx*k,ny=dy*k;knob.style.left=`calc(50% + ${nx}px)`;knob.style.top=`calc(50% + ${ny}px)`;if(kind==='move'){touchMove.x=nx/lim;touchMove.y=-ny/lim}else touchTurn=Math.max(-1,Math.min(1,nx/lim));}
- base.addEventListener('pointerdown',e=>{e.preventDefault();active=e.pointerId;base.setPointerCapture(active);update(e)});base.addEventListener('pointermove',e=>{if(e.pointerId===active){e.preventDefault();update(e)}});function release(e){if(e.pointerId!==active)return;active=null;knob.style.left='50%';knob.style.top='50%';if(kind==='move'){touchMove.x=0;touchMove.y=0}else touchTurn=0}base.addEventListener('pointerup',release);base.addEventListener('pointercancel',release)}
-bindStick('moveStick','moveKnob','move');bindStick('turnStick','turnKnob','turn');
-function bindHold(id,set){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();set(true);el.classList.add('active');el.setPointerCapture(e.pointerId)});const off=()=>{set(false);el.classList.remove('active')};el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('lostpointercapture',off)}
-bindHold('touchIntake',v=>touchIntake=v);bindHold('touchShoot',v=>touchShoot=v);
 showTitle();
 addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(phase==='auto'||phase==='tele'){const p=robots[0];if(e.code==='Space'&&!p.align)launch(p);if(e.code==='KeyE')place(p)}if(e.code==='KeyC')toggleView();if(e.code==='KeyP'||e.code==='Escape')pauseGame()});
