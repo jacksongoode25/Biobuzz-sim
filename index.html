@@ -3,6 +3,10 @@
 <title>BIOBUZZ SIM</title>
 <meta name="claude:search" content="A playable 3D fan-made simulation of the FIRST Tech Challenge 2026-27 game BIOBUZZ, built to the Competition Manual's field: 12 ft foam-tile field, center hive frame with red and blue tipping hives, four wall-mounted flowers, taped loading zones, gardens and alliance areas. Pick a team-themed robot or build your own, then play a match against AI. Includes a retro arcade title screen, solo practice and full match modes, a driver-station POV camera in an empty gym set up as an FiM NW event (Midland, MI) with the Dragatrons 10653 as the hero robot, gamepad support and a robot customizer. Uses rigid-body physics (cannon.js) for robots and balls. Similar to a robotics field sim.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="//www.gstatic.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#fff0a8;--honey:#f2c230;--red:#ff5a5f;--blue:#46a8ff;--panel:rgba(22,24,28,.94);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -16,20 +20,36 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 #dots{display:flex;gap:6px;margin:4px 0}#dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff6dc55;display:block}
 #bar{height:6px;background:#fff2;border-radius:3px;overflow:hidden;width:150px}#bar i{display:block;height:100%;background:var(--honey);width:0}
 #toast{position:absolute;top:84px;left:50%;transform:translateX(-50%);font-weight:800;font-size:22px;color:var(--honey);text-shadow:0 2px 8px #000;pointer-events:none;text-align:center}
-#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,14,20,.72)}
-#card{max-height:86vh;overflow:auto;background:#17212b;border:2px solid var(--honey);border-radius:18px;padding:26px 30px;max-width:520px;margin:12px}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,14,20,.72);box-sizing:border-box;padding:16px;overflow-y:auto}
+#card{box-sizing:border-box;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#17212b;border:2px solid var(--honey);border-radius:18px;padding:clamp(16px,3vw,28px);max-width:620px;margin:0}
 #card h1{margin:0 0 6px;font-size:38px;color:var(--honey)}#card p{margin:8px 0;line-height:1.45}
 kbd{background:#fff2;border-radius:5px;padding:1px 7px;font:inherit;font-weight:800}
 button{margin-top:10px;font:inherit;font-weight:800;font-size:18px;background:var(--honey);color:#2a1a00;border:0;border-radius:10px;padding:10px 22px;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media(min-width:900px){#ov{justify-content:flex-start;padding-left:4vw}}
+@media(min-width:900px){#ov:not(.side){justify-content:center;padding-left:16px}}
 select,input[type=color]{font:inherit;background:#fff2;color:var(--ink);border:0;border-radius:6px;padding:3px 6px}select option{color:#000}
 table{width:100%;border-collapse:collapse;margin:8px 0}td,th{padding:3px 6px;text-align:right}td:first-child{text-align:left}th.r{color:var(--red)}th.b{color:var(--blue)}
 body{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-height:1.7;background:#16181c}
+*,*::before,*::after{box-sizing:border-box}
 #hud>div{border:3px solid #c8961a;border-radius:0!important}#sr,#sb{font-size:18px}#mid span{font-size:14px}#mid b{font-size:8px}
 #card{border:4px solid #f2c230;border-radius:0;box-shadow:0 0 0 4px #16181c,0 0 0 8px #c8961a;background:#16181c}
-#card h1{font-size:16px;line-height:1.4}#card p{font-size:9px;line-height:1.9}
-button{font-family:inherit;font-weight:400;font-size:10px;border-radius:0;border:3px solid #fff0a8;box-shadow:0 4px 0 #c8961a;padding:10px 12px}
+#card h1{font-size:16px;line-height:1.55;margin:4px 0 12px;overflow-wrap:anywhere}#card h2{line-height:1.6}#card p{font-size:9px;line-height:2;margin:10px 0;overflow-wrap:anywhere}
+#card button{font-family:inherit;font-weight:400;font-size:10px;border-radius:0;border:3px solid #fff0a8;box-shadow:0 4px 0 #c8961a;padding:10px 12px;max-width:100%;min-height:40px;line-height:1.65;white-space:normal;overflow-wrap:anywhere;vertical-align:middle;margin:6px 7px 5px 0}
+#card select,#card input:not([type=range]):not([type=checkbox]):not([type=color]){font:inherit;max-width:100%;min-width:0;padding:8px;line-height:1.6}
+#card details{border:1px solid #806019;padding:10px;margin:12px 0}#card summary{cursor:pointer;line-height:1.8;padding:3px 0}#card label{line-height:1.8}
+#card input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;min-width:90px;height:24px;padding:0;margin:0;background:transparent;cursor:pointer;accent-color:var(--honey)}
+#card input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#f2c230 0%,#c8961a var(--range-progress,50%),#34414e var(--range-progress,50%),#34414e 100%);border:1px solid #fff0a855}
+#card input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#f2c230 0%,#c8961a var(--range-progress,50%),#34414e var(--range-progress,50%),#34414e 100%);border:1px solid #fff0a855}
+#card input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;margin-top:-6px;border-radius:50%;background:#fff0a8;border:3px solid #c8961a;box-shadow:0 0 0 2px #16181c}
+#card input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff0a8;border:3px solid #c8961a;box-shadow:0 0 0 2px #16181c}#card input[type=range]:focus-visible{outline:2px solid #fff0a8;outline-offset:4px}
+.slider-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(110px,1.4fr) 46px 28px;align-items:center;gap:8px;margin:9px 0;padding:7px 9px;background:#202a35;border:1px solid #49515a}
+.slider-label{font-size:8px;line-height:1.7}.slider-value{color:#f2c230;text-align:right;font-size:9px;font-variant-numeric:tabular-nums}.slider-unit{font-size:8px;color:#b8c0c8}
+.prematch{margin:14px 0;padding:12px;border:2px solid #c8961a;background:#1b232c}.prematch h2,.auto-builder h2{font-size:10px;color:#f2c230;margin:4px 0 10px}.setup-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.setup-fields label{display:grid;gap:5px;min-width:0}.setup-fields select{width:100%}.auto-builder{border-top:1px solid #806019;padding-top:10px}.auto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.auto-grid select{width:100%;min-width:0;font-size:8px!important}.auto-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.auto-actions button{margin:3px 4px 3px 0;font-size:8px!important;padding:8px!important}.match-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.match-actions button{margin:3px 4px 5px 0}
+.auto-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.auto-toolbar button{font-size:8px!important;padding:8px!important;margin:2px 3px 5px 0}.auto-toolbar button.active{background:#fff0a8;color:#16181c;outline:2px solid #f2c230;outline-offset:2px}.auto-board{width:100%;display:flex;justify-content:center;margin:8px 0}.auto-board canvas{position:static;display:block;width:min(100%,420px);height:auto;aspect-ratio:1;border:2px solid #806019;background:#202a35;touch-action:none;cursor:crosshair}.auto-status{font-size:8px;line-height:1.8;color:#fff0a8;padding:7px;background:#202a35;border:1px solid #49515a}.auto-shot-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.auto-shot-chip{font-size:7px;color:#16181c;background:#f2c230;padding:6px 8px;border:1px solid #fff0a8}.auto-help{font-size:8px!important;color:#b8c0c8}.auto-legacy{margin-top:10px}.auto-legacy .auto-grid{margin-top:8px}
+/* Match the chunky pixel arcade type shown in the reference image. */
+html,body,body *{font-family:'Press Start 2P','Courier New',monospace!important}
+button,input,select,textarea{font-family:'Press Start 2P','Courier New',monospace!important}
+@media(max-width:560px){#card{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:16px 14px}.slider-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.slider-row input[type=range]{grid-column:1/-1;grid-row:2}.slider-value{grid-column:2;grid-row:1}.slider-unit{display:none}.setup-fields,.auto-grid{grid-template-columns:1fr}#ov.side #card{max-width:calc(100vw - 20px)}}
 #bot{font-size:8px;border-radius:0;border:3px solid #c8961a}#toast{font-size:11px}
 .blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
 #btns{position:absolute;right:10px;bottom:10px;display:none;gap:6px}
@@ -161,7 +181,7 @@ function build(p){const mul=p.drv==='6WD Tank'?1.08:p.drv==='Omni 2+2'?1.04:1,cu
  return{name:p.name,col:p.col,acc:p.acc,shape:p.shape,deco:p.deco,num:p.num,light:p.light,cust:cu,W:p.W&&Math.min(18,p.W),L:p.L&&Math.min(18,p.L),H:p.H&&Math.min(18,p.H),drv:p.drv,ns:p.ns,dbl:p.dbl,nectar:p.nectar,
   sp:p.st[0]*mul,k:p.drv==='6WD Tank'?5:p.drv==='Omni 2+2'?7:9,cap:cu?p.cap:4,cdv:Math.min(3.5,Math.max(.25,p.st[2]*(cu?(p.fast?.7:1.4):1)))/(cu?p.cap:4),  // st[2] = seconds to fire every ball: 0.25 s fastest, 3.5 s slowest
   rng:99,align:cu?!p.turret:p.align,
-  sh:cu?{custom:true,acc:p.pa/100,apex:p.h,power:p.pw,turret:p.turret?360-p.dz:0}:p.sh,pr:1.05,plr:1.6}}
+  sh:cu?{custom:true,acc:p.pa/100,apex:Number.isFinite(+p.h)?+p.h:4.5,power:Number.isFinite(+p.pw)?+p.pw:105,turret:p.turret?360-p.dz:0}:p.sh,pr:1.05,plr:1.6}}
 function rndBot(){const b=build(PRE[Math.floor(Math.random()*4)]);b.sp*=.8;return b}
 function deco(g,c){const m=new T.MeshStandardMaterial({color:c.acc}),add=(geo,x,y,z,rz)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);if(rz)o.rotation.z=rz;g.add(o)};
  if(c.deco==='spikes')for(let i=-1;i<=1;i++)add(new T.ConeGeometry(.12,.4,5),i*.3,1.0,-.3);
@@ -199,7 +219,8 @@ function mkRobot(t,z,human,cfg){const g=new T.Group(),w=(cfg.W||(cfg.shape==='wi
  scene.add(g);const s=t==='r'?-1:1;
  return{m:g,t,human,x:s*(6-rad),z,sx:s*(6-rad),sz:z,vx:0,vz:0,a:t==='r'?Math.PI/2:-Math.PI/2,carry:[],cd:0,tk:0,left:false,autoPark:false,endPark:false,sp:cfg.sp,k:cfg.k,pr:cfg.pr,plr:cfg.plr,cap:cfg.cap,cdv:cfg.cdv,rng:cfg.rng,name:cfg.name,num:cfg.num,align:cfg.align,sh:cfg.sh,fd:dp/2+.03,fw:w*.43,rad,ns,mz,dbl:!!cfg.dbl,nectar:cfg.num==='5957'||!!cfg.nectar}}
 // ---- state
-let phase='menu',tl=0,toastT=0,unl=false;const keys={};
+let phase='menu',tl=0,toastT=0,unl=false,practiceElapsed=0;const keys={};
+let autoPlan={path:[],shots:[]},autoTool='draw',autoDrawing=false;
 const d=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const inZone=r=>r.t==='r'?(r.x<-4.3&&r.z<-1.4):(r.x>4.3&&r.z>1.4);  // loading zone, partially inside
 function toast(s){$('toast').textContent=s;toastT=1.8}
@@ -207,12 +228,12 @@ function layF(f){f.stack.forEach((it,i)=>{it.m.visible=true;it.m.position.set(f.
 function layG(g){const s=Math.sign(g.x);g.items.forEach((it,i)=>{it.m.visible=true;it.m.position.set(s*(5.8-(i%7)*.26),.12+(i>13?.24:0),-s*(5.85-Math.floor(i/7%2)*.26))})}
 function release(t,n){const s=t==='r'?-1:1;items.filter(i=>i.type===t&&i.st==='stage').slice(0,n).forEach(it=>{it.st='field';it.x=s*(5.4+Math.random()*.4);it.z=s*(2.4+Math.random()*1.4);it.m.position.set(it.x,it.rad,it.z)})}
 function reset(){
- items.forEach(i=>{scene.remove(i.m);if(i.b)world.removeBody(i.b)});items.length=0;robots.forEach(r=>{scene.remove(r.m);if(r.b)world.removeBody(r.b)});robots.length=0;unl=false;pens.r=pens.b=0;
- const B=selBot(),pal=B.cust?(B.al||'r'):(sel<2?'r':'b'),opal=pal==='r'?'b':'r',pi=B.cust?0:[1,0,3,2][sel],op=[0,1,2,3].filter(i=>i!==sel&&i!==pi),dk=[PRE[pi],PRE[op[0]],PRE[op[1]]],bd=i=>{const b=build(dk[i]);b.sp*=.95;return b},sgn=pal==='r'?1:-1;  // Finals pairs: 10653+15104 vs 10255+5957; you play your robot's alliance
+ items.forEach(i=>{scene.remove(i.m);if(i.b)world.removeBody(i.b)});items.length=0;robots.forEach(r=>{scene.remove(r.m);if(r.b)world.removeBody(r.b)});robots.length=0;unl=false;practiceElapsed=0;pens.r=pens.b=0;
+ const B=selBot(),pick=sel,pal=B.cust?(B.al||'r'):(pick<2?'r':'b'),opal=pal==='r'?'b':'r',pi=B.cust?0:[1,0,3,2][pick],op=[0,1,2,3].filter(i=>i!==pick&&i!==pi),dk=[PRE[pi],PRE[op[0]],PRE[op[1]]],bd=i=>{const b=build(dk[i]);b.sp*=.95;return b},sgn=pal==='r'?1:-1;  // Finals pairs: 10653+15104 vs 10255+5957; you play your robot's alliance
  robots.push(mkRobot(pal,startZ*sgn,true,build(B)));
  if(mode!=='solo')robots.push(mkRobot(pal,(startZ>3.8?3.05:startZ>2?4.5:3.05)*sgn,false,bd(0)),mkRobot(opal,-3.05*sgn,false,bd(1)),mkRobot(opal,-4.5*sgn,false,bd(2)));
  robots.forEach(r=>{if(r.sh&&!r.sh.custom)r.sh=Object.assign({},r.sh,{acc:.9+Math.random()*.05});r.ps=0;r.pt=0;if(!r.human){r.role=(r.num==='10653'||r.num==='10255')?'cycler':'defender';r.autoP=FIN[r.num]}});
- robots[0].auto=prog.some(x=>x&&x!=='none');robots[0].ps=0;robots[0].pt=0;robots.forEach(addBot);
+ robots[0].auto=mode!=='solo'&&((autoPlan.path.length>1)||prog.some(x=>x&&x!=='none'));robots[0].ps=0;robots[0].pt=0;robots.forEach(r=>{r.autoPathInit=false;r.autoPathDist=0;r.autoShotIndex=0;r.autoShotHold=false;r.autoShotWait=0;r.autoStuckTime=0;r.autoRecover=0});robots.forEach(addBot);
  robots.forEach(r=>{for(let i=0;i<Math.min(4,r.cap);i++){const it=mkItem('p',0,0);it.st='carried';r.carry.push(it)}});
  flowers.forEach(f=>{f.stack=[];for(let i=0;i<4;i++){const it=mkItem('p',f.x,f.z);it.st='flower';it.init=true;f.stack.push(it)}layF(f)});
  gardens.forEach(g=>{const s=Math.sign(g.x);for(let i=0;i<4;i++)mkItem('p',s*(5.88-i*.25),-s*5.88)});
@@ -245,12 +266,23 @@ function launch(r){if(!r.carry.length||r.cd>0)return false;const h=hives[r.t],to
  r.cd=r.cdv*r.cap;return true}
 function place(r){if(!r.carry.length)return false;
  const f=flowers.find(q=>d(r,q)<r.plr&&q.stack.length<7);
- if(f){if(phase!=='tele'||tl>60){if(r.human)toast('Flowers unlock with 1:00 left');return false}
+ if(f){if(!r.human)return false;  // flower loading is a deliberate driver action, never automatic AI behavior
+  if(phase!=='tele'||tl>60){if(r.human)toast('Flowers unlock with 1:00 left');return false}
   const it=r.carry.shift();it.st='flower';it.init=false;f.stack.push(it);layF(f);return true}
  const g=gardens.find(q=>d(r,q)<1.8);
  if(g){const it=r.carry.shift(),s=Math.sign(g.x);it.st='field';it.x=s*(5.88-Math.random()*1.5);it.z=-s*5.85;it.m.position.set(it.x,it.rad,it.z);it.m.visible=true;return true}
  if(r.human)toast('Stand by a flower or garden');return false}
+function autoAvoidDirection(r,dx,dz){
+ if(phase!=='auto'||Math.hypot(dx,dz)<.08)return[dx,dz];
+ let len=Math.hypot(dx,dz),ux=dx/len,uz=dz/len,nx=-uz,nz=ux,q=r.autoAvoidBot;
+ if(q){const rx=q.x-r.x,rz=q.z-r.z,dist=Math.hypot(rx,rz),ahead=rx*ux+rz*uz;if(!robots.includes(q)||dist>2.85||ahead< -1.05){r.autoAvoidBot=null;q=null}}
+ if(!q){let best=null,bestD=Infinity;for(const other of robots){if(other===r)continue;const rx=other.x-r.x,rz=other.z-r.z,ahead=rx*ux+rz*uz,lateral=rx*nx+rz*nz,dist=Math.hypot(rx,rz);if(ahead>-.2&&ahead<2.9&&Math.abs(lateral)<1.45&&dist<bestD){best=other;bestD=dist}}
+  if(best){q=best;r.autoAvoidBot=q;const rx=q.x-r.x,rz=q.z-r.z,sideOfPath=rx*nx+rz*nz;if(Math.abs(sideOfPath)>.16)r.autoAvoidSide=sideOfPath>0?-1:1;else{const headingDot=ux*(q.vx||0)+uz*(q.vz||0);r.autoAvoidSide=headingDot<-.3?1:(robots.indexOf(r)<robots.indexOf(q)?1:-1)}}}
+ if(q){const rx=q.x-r.x,rz=q.z-r.z,dist=Math.hypot(rx,rz),ahead=rx*ux+rz*uz;if(dist<2.9&&ahead>-.9){const strength=Math.max(.25,Math.min(1,(2.9-dist)/1.25));const side=r.autoAvoidSide||1;dx+=nx*side*2.65*strength;dz+=nz*side*2.65*strength}else if(dist>2.85||ahead< -1.05)r.autoAvoidBot=null}
+ return[dx,dz]
+}
 function drive(r,dx,dz,sp,dt,hold=true){if(!r.human||(phase==='auto'&&r.auto)){const m0=Math.hypot(dx,dz);if(r.det>0){r.det-=dt;const q=m0||1,ux=dx/q,uz=dz/q;dx=ux*.35-uz*.9*r.dsg;dz=uz*.35+ux*.9*r.dsg}else if(m0>.3&&Math.hypot(r.vx,r.vz)<.5){r.sk=(r.sk||0)+dt;if(r.sk>.4){r.sk=0;r.det=1;r.dsg=Math.random()<.5?1:-1}}else r.sk=0}  // stuck? steer around it
+ if(phase==='auto'){const av=autoAvoidDirection(r,dx,dz);dx=av[0];dz=av[1]}
  const l=Math.hypot(dx,dz);let vx=0,vz=0;if(l>.05){vx=dx/l*sp;vz=dz/l*sp}
  const k=Math.min(1,dt*(r.k||9));r.vx+=(vx-r.vx)*k;r.vz+=(vz-r.vz)*k;if(r.b){r.b.velocity.x=r.vx;r.b.velocity.z=r.vz}
  if(!hold&&Math.hypot(r.vx,r.vz)>.4){let da=Math.atan2(r.vx,r.vz)-r.a;da=Math.atan2(Math.sin(da),Math.cos(da));r.a+=da*Math.min(1,dt*10)}}
@@ -280,7 +312,7 @@ function score(tm){const h=hives[tm],b={leave:0,park:0,tips:h.tips*20,hive:phase
  gardens.forEach(g=>{if(g.t===tm)b.garden+=items.filter(x=>x.st==='field'&&x.m.position.y<.4&&Math.abs(x.x)>4&&Math.abs(x.z)>5.5&&Math.sign(x.x)===Math.sign(g.x)&&Math.sign(x.z)===Math.sign(g.z)).length});
  b.pen=pens[tm];b.total=b.leave+b.park+b.tips+b.hive+b.flower+b.garden+b.pen;return b}
 const FIN={10653:['Launch all','Collect nearest ball','Launch all','Park in loading zone'],10255:['Launch all','Collect nearest ball','Park in loading zone'],15104:['Launch all','Collect nearest ball','Park in loading zone'],5957:['Launch all','Collect nearest ball','Park in loading zone']},TIP=7.75,hw=h=>h.items.reduce((s,i)=>s+(i.type==='p'?1:1.6),0);  // pollen 1.0, nectar 1.6, tips at 8.0 (3 nectar + 3 pollen = 7.8 tips)
-function tip(h){if(h.tipping)return;h.tipping=true;h.tp=0;h.dumped=false;h.roll=Math.random()<.5?0:1;h.items.forEach(i=>{if(i.b){i.b.allowSleep=false;i.b.wakeUp()}});h.tips++;cheer();release(h.t,1);toast((robots[0]&&h.t===robots[0].t?'Your':'Their')+' hive is tipping! +20')}
+function tip(h){if(h.tipping)return;h.tipping=true;h.tp=0;h.dumped=false;h.roll=Math.random()<.5?0:1;h.items.forEach(i=>{if(i.b){i.b.allowSleep=false;i.b.wakeUp()}});h.tips++;release(h.t,1);toast((robots[0]&&h.t===robots[0].t?'Your':'Their')+' hive is tipping! +20')}
 function step(dt){
  for(const r of robots){r.cd-=dt;
   if(phase==='auto'||phase==='tele'){
@@ -311,13 +343,13 @@ function step(dt){
 }
 function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta());
  if(paused){rig(dt);updateArc();rend.render(scene,cam);return}
- if(phase!=='menu'&&phase!=='end'){tl-=dt;if(mode==='solo'&&phase==='tele')tl=9999;
+ if(phase!=='menu'&&phase!=='end'){tl-=dt;if(mode==='solo'&&phase==='tele'){tl=9999;practiceElapsed+=dt;}
   if(phase==='count'&&tl<=0){if(mode==='solo'){phase='tele';tl=9999;unl=true;release('r',9);release('b',9);toast('Practice mode: no time limit');tone(440,.9)}else{phase='auto';tl=30;toast('GO!');tone(440,.9)}}
   else if(phase==='auto'&&tl<=0){phase='trans';tl=3;tone(220,1.2,'sawtooth');robots.forEach(r=>r.autoPark=inZone(r));toast('Drivers, pick up your controllers')}
   else if(phase==='trans'&&tl<=0){phase='tele';tl=120;toast('Driver control!');tone(660,.7)}
   else if(phase==='tele'){if(!unl&&tl<=60){unl=true;tone(1800,.6,'sine',.12);release('r',9);release('b',9);toast('Flowers unlocked: place nectar!')}
    if(tl<=0){phase='end';robots.forEach(r=>r.endPark=inZone(r));tone(160,2,'sawtooth',.15);cheer();finish()}}}
- if(prev)prev.m.rotation.y+=dt*.8;spinCar(dt);pads();rig(dt);updateArc();step(dt);hud(dt);rend.render(scene,cam)}
+ if(prev)prev.m.rotation.y+=dt*.8;spinCar(dt);pads();updateArc();step(dt);rig(dt);hud(dt);rend.render(scene,cam)}
 const look=V(0,1,0),pens={r:0,b:0},gl={};let cm='pov',mx=0,my=0,bt=0,mode='full',auton=false,prog=[],paused=false,ac;
 addEventListener('mousemove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
 const pad=()=>{for(const p of(navigator.getGamepads?navigator.getGamepads():[]))if(p)return p;return null},dead=v=>Math.abs(v)>.15?v:0;
@@ -326,7 +358,40 @@ function tone(f,t,ty,v){try{ac=ac||new(window.AudioContext||window.webkitAudioCo
 function cheer(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate,b=ac.createBuffer(1,n,n),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.min(1,i/8000)*(1-i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=900;g.gain.value=.25;s.buffer=b;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
 const ACT=['Wait 1s','Forward 2 ft','Back 2 ft','Strafe left 2 ft','Strafe right 2 ft','Turn left 90','Turn right 90','Intake 2s','Go to hive range','Launch all','Collect nearest ball','Park in loading zone'],
  PROG15104=['Go to hive range','Launch all','Collect nearest ball','Go to hive range','Launch all','Collect nearest ball','Launch all','Park in loading zone'];
-function runProg(r,dt,arr){let a=(arr||prog).filter(x=>x&&x!=='none')[r.ps];const h=hives[r.t],s=r.t==='r'?-1:1;if(arr&&phase==='auto'&&tl<6)a='Park in loading zone';
+function autoRouteMetrics(points){const cum=[0];for(let i=1;i<points.length;i++)cum.push(cum[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].z-points[i-1].z));return{cum,total:cum[cum.length-1]||0}}
+function autoRoutePoint(points,cum,distance){if(!points.length)return{x:0,z:0};if(points.length===1)return points[0];const d0=Math.max(0,Math.min(cum[cum.length-1],distance));let i=1;while(i<cum.length-1&&cum[i]<d0)i++;const span=cum[i]-cum[i-1],t=span>0?(d0-cum[i-1])/span:0;return{x:points[i-1].x+(points[i].x-points[i-1].x)*t,z:points[i-1].z+(points[i].z-points[i-1].z)*t}}
+function autoProjectProgress(points,cum,x,z,minD,maxD){let bestD=minD,bestErr=Infinity;for(let i=1;i<points.length;i++){const seg=cum[i]-cum[i-1];if(seg<1e-5)continue;const lo=Math.max(0,(minD-cum[i-1])/seg),hi=Math.min(1,(maxD-cum[i-1])/seg);if(lo>hi)continue;const ax=points[i-1].x,az=points[i-1].z,dx=points[i].x-ax,dz=points[i].z-az,t=Math.max(lo,Math.min(hi,((x-ax)*dx+(z-az)*dz)/(seg*seg))),ex=ax+dx*t-x,ez=az+dz*t-z,err=ex*ex+ez*ez;if(err<bestErr){bestErr=err;bestD=cum[i-1]+seg*t}}return bestD}
+function autoWorldRoute(r){const sign=r.t==='r'?1:-1,first=autoPlan.path[0]||autoStartPoint();if(!r.autoPathInit){r.autoPathOffsetX=r.x-first.x*sign;r.autoPathOffsetZ=r.z-first.z*sign;r.autoPathDist=0;r.autoShotIndex=0;r.autoShotHold=false;r.autoShotWait=0;r.autoLastX=r.x;r.autoLastZ=r.z;r.autoStuckTime=0;r.autoRecover=0;r.autoRecoverSide=0;r.autoPathInit=true}return autoPlan.path.map(p=>({x:p.x*sign+r.autoPathOffsetX,z:p.z*sign+r.autoPathOffsetZ}))}
+const AUTO_DRAWN_SPEED=.68; // Hand-drawn routes run at 68% of configured top speed.
+// A hive is considered UP for an alliance only in its starting scoring orientation.
+// Red's opening points +Z and Blue's opening points -Z; after tipping, h.up flips.
+function hiveIsUpForAuto(team){const h=hives[team],homeUp=team==='r'?1:-1;return !!h&&!h.tipping&&h.up===homeUp}
+function runDrawnAuton(r,dt){const points=autoWorldRoute(r);if(points.length<2){drive(r,0,0,0,dt,true);return}const metric=autoRouteMetrics(points);if(metric.total<.12){drive(r,0,0,0,dt,true);return}
+ const moved=Math.hypot(r.x-r.autoLastX,r.z-r.autoLastZ);if(Number.isFinite(moved)){const projected=autoProjectProgress(points,metric.cum,r.x,r.z,Math.max(0,r.autoPathDist-.12),metric.total);r.autoPathDist=Math.max(r.autoPathDist,Math.min(metric.total,projected));}r.autoLastX=r.x;r.autoLastZ=r.z;
+ const shots=(autoPlan.shots||[]).slice().sort((a,b)=>a-b);let nextShot=shots[r.autoShotIndex];
+ // If the robot reaches a shot marker while its alliance hive is tipped/down,
+ // skip that marker without stopping and keep following the drawn path.
+ if(!r.autoShotHold&&nextShot!==undefined&&nextShot<=r.autoPathDist+.30){
+  if(hiveIsUpForAuto(r.t)){r.autoShotHold=true;r.autoShotWait=0}
+  else{r.autoShotIndex++;r.autoShotWait=0;nextShot=shots[r.autoShotIndex]}
+ }
+ if(r.autoShotHold&&nextShot!==undefined){
+  // The hive can tip while the robot is approaching or aiming. In that case,
+  // abandon this shot immediately and resume the route instead of aiming at a closed side.
+  if(!hiveIsUpForAuto(r.t)){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}
+  else{const mark=autoRoutePoint(points,metric.cum,Math.min(metric.total,nextShot)),dist=Math.hypot(mark.x-r.x,mark.z-r.z);
+   if(dist>.2){r.intake=true;faceTo(r,mark,dt);drive(r,mark.x-r.x,mark.z-r.z,r.sp*AUTO_DRAWN_SPEED,dt,true)}
+   else{drive(r,0,0,0,dt,true);r.intake=false;r.autoShotWait+=dt;const h=hives[r.t],cell=cellPos(h);faceTo(r,cell,dt);let err=Math.atan2(cell.x-r.x,cell.z-r.z)-r.a;err=Math.atan2(Math.sin(err),Math.cos(err));
+    // Aim at the live opening position, not a fixed field direction.
+    if(Math.abs(err)<.12&&r.cd<=0){if(launch(r)){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}else if(r.autoShotWait>5){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}}
+    else if(r.autoShotWait>5){r.autoShotIndex++;r.autoShotHold=false;r.autoShotWait=0}
+   }
+  }
+ }
+ if(!r.autoShotHold){r.intake=true;if(r.autoPathDist>=metric.total-.08){drive(r,0,0,0,dt,true);r.intake=false;r.autoStuckTime=0}else{const target=autoRoutePoint(points,metric.cum,Math.min(metric.total,r.autoPathDist+.42)),dx=target.x-r.x,dz=target.z-r.z,desired=Math.hypot(dx,dz),actual=Math.hypot(r.vx||0,r.vz||0);if(desired>.32&&moved<.012&&actual<.22)r.autoStuckTime=(r.autoStuckTime||0)+dt;else r.autoStuckTime=Math.max(0,(r.autoStuckTime||0)-dt*1.8);if(r.autoRecover>0)r.autoRecover=Math.max(0,r.autoRecover-dt);if(r.autoStuckTime>.65&&r.autoRecover<=0){r.autoRecover=.6;r.autoRecoverSide=(r.autoRecoverSide||1)*-1;r.autoStuckTime=0}if(r.autoRecover>0){const len=desired||1,nx=-dz/len,nz=dx/len,side=r.autoRecoverSide||1;drive(r,dx+nx*side*1.25,dz+nz*side*1.25,r.sp*AUTO_DRAWN_SPEED,dt,true)}else{faceTo(r,target,dt);drive(r,dx,dz,r.sp*AUTO_DRAWN_SPEED,dt,true)}if(r.autoStuckTime>1.8){r.autoPathDist=Math.min(metric.total,r.autoPathDist+.32);r.autoStuckTime=0}}}
+ r.autoLastX=r.x;r.autoLastZ=r.z;
+}
+function runProg(r,dt,arr){if(!arr&&autoPlan.path.length>1){runDrawnAuton(r,dt);return}let a=(arr||prog).filter(x=>x&&x!=='none')[r.ps];const h=hives[r.t],s=r.t==='r'?-1:1;if(arr&&phase==='auto'&&tl<6)a='Park in loading zone';
  if(!a){drive(r,0,0,0,dt,true);return}
  r.pt+=dt;r.intake=/Intake|Collect|ft/.test(a);const sa=Math.sin(r.a),ca=Math.cos(r.a),mv=(f,q)=>drive(r,sa*f-ca*q,ca*f+sa*q,r.sp,dt,true),du=2/r.sp;let ok=false;
  if(a==='Wait 1s'){mv(0,0);ok=r.pt>1}
@@ -339,7 +404,59 @@ function runProg(r,dt,arr){let a=(arr||prog).filter(x=>x&&x!=='none')[r.ps];cons
  else if(a==='Collect nearest ball'){const p=pick(r);if(p&&r.carry.length<r.cap){faceTo(r,p,dt);if(p.stack)approachFlower(r,p,dt);else drive(r,p.x-r.x,p.z-r.z,r.sp,dt,true)}else{mv(0,0);ok=true}ok=ok||r.pt>5}
  else if(a==='Park in loading zone'){drive(r,s*5-r.x,s*3-r.z,r.sp,dt,true);ok=inZone(r)||r.pt>5}
  if(ok){r.ps++;r.pt=0}}
-function progUI(){return '<h2 style="margin:14px 0 6px;font-size:11px">AUTO PROGRAM (30 s)</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+[0,1,2,3,4,5,6,7].map(i=>'<select data-p="'+i+'" style="font-size:8px">'+['none',...ACT].map(x=>'<option'+(x===(prog[i]||'none')?' selected':'')+'>'+x+'</option>').join('')+'</select>').join('')+'</div><button id="ldp" style="font-size:8px;padding:6px 8px">LOAD 15104 CHAMPIONSHIP AUTON</button><p>Steps run in order during auto. Leave all as none to drive it yourself.</p>'}
+
+function progUI(){return '<div class="auto-builder"><h2>DRAW YOUR AUTONOMOUS · 30 SECONDS</h2><p>Drag on the field to draw your robot route. Use SMOOTH PATH to round sharp corners, then add shot markers where the robot should stop and fire.</p><div class="auto-toolbar"><button type="button" id="autoDraw" class="active">DRAW PATH</button><button type="button" id="autoShot" class="g">PLACE SHOT</button><button type="button" id="autoErase" class="g">REMOVE SHOT</button><button type="button" id="autoSmooth" class="g">SMOOTH PATH</button><button type="button" id="autoUndo" class="g">UNDO POINT</button><button type="button" id="autoClear" class="g">CLEAR PATH</button></div><div class="auto-board"><canvas id="autoCanvas" width="420" height="420" aria-label="Draw autonomous robot path on a top-down field"></canvas></div><div class="auto-status" id="autoStatus">Draw from the robot starting marker. Add shot markers anywhere along the route.</div><div class="auto-shot-list" id="autoShotList"></div><p class="auto-help">Gold line = route · S = shoot marker (fires only while your alliance hive is UP; if it is tipped/down, that shot is skipped and the robot keeps following the path) · drawn routes run at 68% speed · R ↑ / B ↓ = starting hive opening direction · F = wall flower (starts with 4 pollen) · Yellow dots = garden pollen · Red/blue dots = nectar loading zones. Top of this map is +Z.</p><details class="auto-legacy"><summary>Optional step-based autonomous</summary><p>Used only when no drawn path is saved.</p><div class="auto-grid">'+[0,1,2,3,4,5,6,7].map(i=>'<label>STEP '+(i+1)+'<select data-p="'+i+'" aria-label="Autonomous step '+(i+1)+'">'+['none',...ACT].map(x=>'<option value="'+x+'"'+(x===(prog[i]||'none')?' selected':'')+'>'+x+'</option>').join('')+'</select></label>').join('')+'</div><div class="auto-actions"><button id="ldp" type="button">LOAD 15104 AUTON</button><button id="clearAuto" class="g" type="button">CLEAR STEPS</button></div></details></div>'}
+function autoStartPoint(){return{x:-5.2,z:startZ}}
+function autoSmoothPath(){
+ const pts=autoPlan.path||[];if(pts.length<3){toast('Draw a longer path first');return}
+ const oldLen=autoRouteMetrics(pts).total,shots=(autoPlan.shots||[]).slice();
+ const out=[{...pts[0]}];
+ for(let i=0;i<pts.length-1;i++){
+  const a=pts[i],b=pts[i+1];
+  out.push({x:a.x*.75+b.x*.25,z:a.z*.75+b.z*.25});
+  out.push({x:a.x*.25+b.x*.75,z:a.z*.25+b.z*.75});
+ }
+ out.push({...pts[pts.length-1]});autoPlan.path=out;
+ const newLen=autoRouteMetrics(out).total,ratio=oldLen>0?newLen/oldLen:1;
+ autoPlan.shots=shots.map(d=>Math.max(.15,Math.min(newLen,d*ratio))).sort((a,b)=>a-b);
+ drawAutoPreview();toast('Path corners smoothed');
+}
+function autoPathLength(){return autoRouteMetrics(autoPlan.path).total}
+function autoPointAt(distance){const m=autoRouteMetrics(autoPlan.path);return autoRoutePoint(autoPlan.path,m.cum,distance)}
+function autoProject(point){const pts=autoPlan.path;if(pts.length<2)return null;const m=autoRouteMetrics(pts);let best=null;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((point.x-a.x)*dx+(point.z-a.z)*dz)/l2)),x=a.x+t*dx,z=a.z+t*dz,off=Math.hypot(point.x-x,point.z-z),distance=m.cum[i-1]+Math.hypot(dx,dz)*t;if(!best||off<best.off)best={off,distance,x,z}}return best}
+function autoCanvasWorld(e){const c=$('autoCanvas'),r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*c.width,py=(e.clientY-r.top)/r.height*c.height,pad=30,size=360;return{x:Math.max(-5.8,Math.min(5.8,(px-pad)/size*12-6)),z:Math.max(-5.8,Math.min(5.8,6-(py-pad)/size*12))}}
+function drawAutoPreview(){
+ const c=$('autoCanvas');if(!c)return;const x=c.getContext('2d'),pad=30,size=360,map=p=>({x:pad+(p.x+6)/12*size,y:pad+(6-p.z)/12*size});
+ const dot=(p,r,fill,stroke='#16181c')=>{const q=map(p);x.beginPath();x.arc(q.x,q.y,r,0,Math.PI*2);x.fillStyle=fill;x.fill();x.lineWidth=1.5;x.strokeStyle=stroke;x.stroke()};
+ const arrow=(a,b,color)=>{const p=map(a),q=map(b),ang=Math.atan2(q.y-p.y,q.x-p.x);x.strokeStyle=color;x.fillStyle=color;x.lineWidth=3;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();x.beginPath();x.moveTo(q.x,q.y);x.lineTo(q.x-9*Math.cos(ang-.5),q.y-9*Math.sin(ang-.5));x.lineTo(q.x-9*Math.cos(ang+.5),q.y-9*Math.sin(ang+.5));x.closePath();x.fill()};
+ x.clearRect(0,0,c.width,c.height);x.fillStyle='#202a35';x.fillRect(0,0,420,420);x.fillStyle='#263b35';x.fillRect(pad,pad,size,size);x.fillStyle='#49302c';x.fillRect(pad,pad,size/2,size);x.fillStyle='#26394b';x.fillRect(pad+size/2,pad,size/2,size);
+ x.strokeStyle='#71808c';x.lineWidth=1;x.strokeRect(pad,pad,size,size);x.strokeStyle='#ffffff35';for(let i=1;i<6;i++){const q=pad+i*size/6;x.beginPath();x.moveTo(q,pad);x.lineTo(q,pad+size);x.moveTo(pad,q);x.lineTo(pad+size,q);x.stroke()}
+ x.strokeStyle='#fff0a8';x.setLineDash([5,5]);x.beginPath();x.moveTo(pad+size/2,pad);x.lineTo(pad+size/2,pad+size);x.stroke();x.setLineDash([]);
+ x.font='8px "Press Start 2P",monospace';x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#fff0a8';x.fillText('RED',pad+9,pad+18);x.fillStyle='#9bd2ff';x.fillText('BLUE',pad+size/2+9,pad+18);
+ x.textAlign='center';x.fillStyle='#fff0a8';x.font='7px "Press Start 2P",monospace';x.fillText('FIELD UP  +Z',210,17);x.fillText('FIELD DOWN  -Z',210,416);
+ // The central assemblies are at x=-1.15 (Red) and x=+1.15 (Blue). Initial cell openings point +Z for Red and -Z for Blue.
+ const hives=[{x:-1.15,z:0,team:'r',up:1,label:'RED HIVE'},{x:1.15,z:0,team:'b',up:-1,label:'BLUE HIVE'}];
+ hives.forEach(h=>{const p=map(h),col=h.team==='r'?'#ff5a5f':'#46a8ff';x.fillStyle=col;x.strokeStyle='#fff0a8';x.lineWidth=2;x.fillRect(p.x-10,p.y-11,20,22);x.strokeRect(p.x-10,p.y-11,20,22);x.fillStyle='#16181c';x.font='bold 9px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(h.team.toUpperCase(),p.x,p.y);arrow({x:h.x,z:h.z},{x:h.x,z:h.z+h.up*.78},col);x.fillStyle=col;x.font='6px "Press Start 2P",monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(h.team==='r'?'R ↑':'B ↓',p.x+(h.team==='r'?-14:14),p.y+(h.up>0?17:-17))});
+ // Four wall-mounted flower structures. Each starts with a stack of four pollen pieces.
+ const flowerSpots=[[-2,-5.63],[5.63,-2],[-5.63,2],[2,5.63]];
+ flowerSpots.forEach(([fx,fz],i)=>{const p=map({x:fx,z:fz});x.fillStyle='#ff9b37';x.strokeStyle='#fff0a8';x.lineWidth=1.5;for(let k=0;k<6;k++){const a=k*Math.PI/3;x.beginPath();x.arc(p.x+Math.cos(a)*5,p.y+Math.sin(a)*5,3.3,0,Math.PI*2);x.fill()}x.fillStyle='#f2c230';x.beginPath();x.arc(p.x,p.y,3.2,0,Math.PI*2);x.fill();x.fillStyle='#16181c';x.font='bold 7px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('F',p.x,p.y);x.fillStyle='#fff0a8';x.font='6px "Press Start 2P",monospace';x.fillText('4P',p.x,p.y+16)});
+ // Garden pollen positions: four pieces per alliance, placed in a row at the back corner.
+ for(const team of ['r','b']){const sg=team==='r'?-1:1;for(let i=0;i<4;i++)dot({x:sg*(5.88-i*.25),z:-sg*5.85},3.2,'#f2c230','#6d5314')}
+ // Alliance nectar balls are released in these loading-side zones; exact ball positions vary slightly at match start.
+ [{team:'r',s:-1},{team:'b',s:1}].forEach(o=>{const x0=o.s*5.6,z0=o.s*3.1,col=o.team==='r'?'#ff5a5f':'#46a8ff';const a=map({x:o.s*5.4,z:o.s*2.4}),b=map({x:o.s*5.8,z:o.s*3.8});x.strokeStyle=col;x.globalAlpha=.75;x.lineWidth=1.5;x.setLineDash([3,3]);x.strokeRect(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.abs(a.x-b.x),Math.abs(a.y-b.y));x.setLineDash([]);x.globalAlpha=1;[[-.12,-.35],[.12,-.25],[-.08,0],[.13,.12],[-.12,.3]].forEach(([ox,oz])=>dot({x:x0+ox,z:z0+oz},3.4,col,'#fff0a8'))});
+ // Route is drawn over the field objects so the path remains visible while planning.
+ const path=autoPlan.path||[],start=path[0]||autoStartPoint();if(path.length){x.strokeStyle='#f2c230';x.lineWidth=4;x.lineJoin='round';x.lineCap='round';x.beginPath();path.forEach((p,i)=>{const q=map(p);if(i)x.lineTo(q.x,q.y);else x.moveTo(q.x,q.y)});x.stroke();path.forEach((p,i)=>{if(i===0||i===path.length-1){const q=map(p);x.fillStyle=i===0?'#fff0a8':'#f2c230';x.beginPath();x.arc(q.x,q.y,5,0,Math.PI*2);x.fill()}})}
+ const st=map(start);x.save();x.translate(st.x,st.y);x.fillStyle='#fff0a8';x.strokeStyle='#16181c';x.lineWidth=2;x.fillRect(-7,-9,14,18);x.strokeRect(-7,-9,14,18);x.fillStyle='#16181c';x.beginPath();x.moveTo(0,-13);x.lineTo(-4,-7);x.lineTo(4,-7);x.fill();x.restore();
+ (autoPlan.shots||[]).forEach((d,i)=>{const q=map(autoPointAt(d));x.fillStyle='#ff9b37';x.strokeStyle='#fff0a8';x.lineWidth=2;x.beginPath();x.arc(q.x,q.y,10,0,Math.PI*2);x.fill();x.stroke();x.fillStyle='#16181c';x.font='bold 10px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('S',q.x,q.y+.5)});
+ const status=$('autoStatus');if(status)status.textContent='Route: '+autoPathLength().toFixed(1)+' ft · '+(autoPlan.shots||[]).length+' shot marker'+((autoPlan.shots||[]).length===1?'':'s')+' · Shots fire only when your hive is UP; DOWN/tipping skips the shot and continues the route · Map: hives, 4 flowers, garden pollen and nectar loading zones';
+ const list=$('autoShotList');if(list){list.innerHTML=(autoPlan.shots||[]).slice().sort((a,b)=>a-b).map((d,i)=>'<button type="button" class="auto-shot-chip" data-shot-remove="'+d+'">SHOT '+(i+1)+' · '+d.toFixed(1)+' FT ×</button>').join('');list.querySelectorAll('[data-shot-remove]').forEach(b=>b.onclick=()=>{const v=+b.dataset.shotRemove;autoPlan.shots=autoPlan.shots.filter(q=>Math.abs(q-v)>.001);drawAutoPreview()})}
+}
+function setAutoTool(tool){autoTool=tool;[['autoDraw','draw'],['autoShot','shot'],['autoErase','erase']].forEach(([id,v])=>{const b=$(id);if(b){b.classList.toggle('active',tool===v);b.classList.toggle('g',tool!==v)}});const c=$('autoCanvas');if(c)c.style.cursor=tool==='draw'?'crosshair':tool==='shot'?'copy':'not-allowed'}
+function bindAutoEditor(){const c=$('autoCanvas');if(!c)return;setAutoTool('draw');drawAutoPreview();$('autoDraw').onclick=()=>setAutoTool('draw');$('autoShot').onclick=()=>setAutoTool('shot');$('autoErase').onclick=()=>setAutoTool('erase');$('autoSmooth').onclick=autoSmoothPath;$('autoUndo').onclick=()=>{if(autoPlan.path.length>1)autoPlan.path.pop();const m=autoRouteMetrics(autoPlan.path);autoPlan.shots=autoPlan.shots.filter(d=>d<=m.total);drawAutoPreview()};$('autoClear').onclick=()=>{autoPlan={path:[],shots:[]};prog=[];drawAutoPreview()};
+ c.onpointerdown=e=>{e.preventDefault();const p=autoCanvasWorld(e);if(autoTool==='draw'){if(!autoDrawing){if(!autoPlan.path.length)autoPlan.path=[autoStartPoint()];autoDrawing=true;c.setPointerCapture(e.pointerId);const last=autoPlan.path[autoPlan.path.length-1];if(Math.hypot(last.x-p.x,last.z-p.z)>.08)autoPlan.path.push(p);drawAutoPreview()}}else{const hit=autoProject(p);if(!hit||hit.off>.75){toast('Tap close to the drawn path');return}if(autoTool==='shot'){const d=Math.max(.15,hit.distance);if(!autoPlan.shots.some(q=>Math.abs(q-d)<.35)){autoPlan.shots.push(d);autoPlan.shots.sort((a,b)=>a-b);drawAutoPreview()}else toast('There is already a shot marker here')}else if(autoTool==='erase'){let best=-1,off=1e9;autoPlan.shots.forEach((q,i)=>{const v=Math.abs(q-hit.distance);if(v<off){off=v;best=i}});if(best>=0&&off<.8){autoPlan.shots.splice(best,1);drawAutoPreview()}else toast('Tap closer to a shot marker')}}};
+ c.onpointermove=e=>{if(!autoDrawing||autoTool!=='draw')return;const p=autoCanvasWorld(e),last=autoPlan.path[autoPlan.path.length-1];if(Math.hypot(last.x-p.x,last.z-p.z)>.14){if(autoPlan.path.length<180)autoPlan.path.push(p);drawAutoPreview()}};const stop=()=>{autoDrawing=false};c.onpointerup=stop;c.onpointercancel=stop;c.onlostpointercapture=stop;
+ document.querySelectorAll('[data-p]').forEach(el=>el.onchange=e=>{prog[+e.target.dataset.p]=e.target.value});if($('ldp'))$('ldp').onclick=()=>{prog=PROG15104.slice();selPanel()};if($('clearAuto'))$('clearAuto').onclick=()=>{prog=[];selPanel()}}
+
 const arcGeo=new T.BufferGeometry(),arcLine=new T.Line(arcGeo,new T.LineDashedMaterial({color:0xffffff,dashSize:.3,gapSize:.2}));arcLine.frustumCulled=false;arcLine.visible=false;scene.add(arcLine);
 function updateArc(){const r=robots[0];if(!r||phase==='menu'||phase==='end'){arcLine.visible=false;return}const pl=plan(r,cellPos(hives[r.t]),false,V(r.x,1,r.z)),pts=[];for(let i=0;i<=40;i++){const t=pl.t*i/40;pts.push(r.x+pl.v.x*t,1+pl.v.y*t-16.1*t*t,r.z+pl.v.z*t)}arcGeo.setAttribute('position',new T.Float32BufferAttribute(pts,3));arcLine.computeLineDistances();arcLine.visible=true}
 function pauseGame(){if(phase==='menu'||phase==='end')return;paused=!paused;$('bp').textContent=paused?'Resume':'Pause';if(paused)showPause();else{applyEdits();$('ov').style.display='none'}}
@@ -359,8 +476,8 @@ function rig(dt){const mp=phase==='menu',pov=cm==='pov'&&!mp&&phase!=='end',k=Ma
  const t=clock.elapsedTime;crowd.forEach((c,i)=>c.position.y=c.userData.y+(phase==='tele'||phase==='auto'?Math.abs(Math.sin(t*4+i*1.7))*.12:0))}
 const clock=new T.Clock();
 function hud(dt){const a=score('r'),b=score('b');$('sr').textContent=a.total;$('sb').textContent=b.total;
- const L=Math.max(0,tl);$('ph').textContent={menu:'READY',count:'GET READY',auto:'AUTO',trans:'TRANSITION',tele:'TELEOP',end:'FINAL'}[phase];
- $('tm').textContent=mode==='solo'&&phase==='tele'?'\u221e':phase==='menu'||phase==='end'?'2:30':phase==='count'?Math.ceil(tl):Math.floor(L/60)+':'+String(Math.floor(L%60)).padStart(2,'0');
+ const L=Math.max(0,tl);$('ph').textContent=mode==='solo'&&phase==='tele'?'PRACTICE':{menu:'READY',count:'GET READY',auto:'AUTO',trans:'TRANSITION',tele:'TELEOP',end:'FINAL'}[phase];
+ $('tm').textContent=mode==='solo'&&phase==='tele'?Math.floor(practiceElapsed/60)+':'+String(Math.floor(practiceElapsed%60)).padStart(2,'0'):phase==='menu'||phase==='end'?'2:30':phase==='count'?Math.ceil(tl):Math.floor(L/60)+':'+String(Math.floor(L%60)).padStart(2,'0');
  const p=robots[0];$('dots').innerHTML=p?Array.from({length:p.cap},(_,i)=>i).map(i=>{const c=p.carry[i];return `<i style="background:${c?'#'+CC[c.type].toString(16).padStart(6,'0'):'transparent'}"></i>`}).join(''):'';
  bt-=dt;if(bt<=0){bt=.25;board(a.total,b.total,$('tm').textContent)}
  $('btns').style.display=(phase==='menu'||phase==='end')?'none':'flex';
@@ -396,18 +513,18 @@ rend.domElement.addEventListener('pointerdown',e=>{if(phase!=='menu'||!car.lengt
 function showSelect(){phase='menu';robots.forEach(r=>r.m.visible=false);setOv('side');buildCar();selPanel()}
 function selPanel(){const B=selBot(),o=(a,v)=>a.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('');
  $('card').innerHTML='<button class="g" id="bk">Back</button><h1>'+B.name+'</h1><p>'+(B.num?'Team '+B.num+'. ':'')+'Speed '+B.st[0]+' ft/s, reload '+B.st[2]+' s, shot height '+(B.sh?B.sh.apex:B.h)+' ft. Click a robot to pick it, or the + to build your own.</p><button id="go">Start match</button> <button class="g" id="ed">Edit this bot</button>'
-  +'<details><summary>Start spot, auto and background</summary><div style="margin:6px 0">Auto start spot <select id="sps">'+o(Object.keys(SPOTS),spotName)+'</select></div><div style="margin:6px 0">Background <select id="env">'+o(['Gym','Space'],envName==='gym'?'Gym':'Space')+'</select></div>'+progUI()+'</details>'
+  +'<section class="prematch"><h2>'+(mode==='solo'?'PRACTICE SETTINGS':'PRE-MATCH SETUP')+'</h2><div class="setup-fields"><label>'+(mode==='solo'?'Start spot':'Auto start spot')+'<select id="sps">'+o(Object.keys(SPOTS),spotName)+'</select></label><label>Background<select id="env">'+o(['Gym','Space'],envName==='gym'?'Gym':'Space')+'</select></label></div>'+(mode==='solo'?'':progUI())+'</section>'
   +'<details><summary>How to play</summary>'+INTRO.replace(/<h1>.*?<\/h1>/,'')+'</details>';
  $('bk').onclick=showMode;$('go').onclick=start;$('ed').onclick=()=>showBuild(B,false);
- $('sps').onchange=e=>{spotName=e.target.value;startZ=SPOTS[spotName]};$('env').onchange=e=>setEnv(e.target.value==='Gym'?'gym':'space');
- document.querySelectorAll('[data-p]').forEach(s=>s.onchange=e=>{prog[+s.dataset.p]=e.target.value});if($('ldp'))$('ldp').onclick=()=>{prog=PROG15104.slice();selPanel()}}
+ $('sps').onchange=e=>{spotName=e.target.value;startZ=SPOTS[spotName];if(autoPlan.path.length)autoPlan.path[0]={...autoPlan.path[0],z:startZ};drawAutoPreview()};$('env').onchange=e=>setEnv(e.target.value==='Gym'?'gym':'space');
+ bindAutoEditor()}
 function pv(cur){if(prev)scene.remove(prev.m);prev=mkRobot('r',0,false,build(cur));prev.m.position.set(3.2,0,3.2);prev.m.scale.setScalar(1.8)}
 function showBuild(obj,isNew){phase='menu';clearCar();robots.forEach(r=>r.m.visible=false);setOv('');
  $('card').innerHTML='<button class="g" id="bk">Back</button><h1>'+(isNew?'Make your own bot':'Edit '+obj.name)+'</h1><div id="ed"></div><button id="sv">Save bot</button>';
  renderEditor($('ed'),obj,()=>pv(obj));pv(obj);
  $('bk').onclick=showSelect;$('sv').onclick=()=>{if(isNew){customs.push(obj);sel=4+customs.length-1}showSelect()}}
 function renderEditor(el,cur,onChange){const cust=!!cur.cust,o=(a,v)=>a.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join(''),
- sl=(id,lab,min,max,val,st,un)=>'<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:170px">'+lab+'</span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+(st||1)+'" value="'+val+'" style="flex:1"><b id="'+id+'v" style="min-width:34px">'+val+'</b> '+(un||'')+'</div>';
+ sl=(id,lab,min,max,val,st,un)=>'<div class="slider-row"><span class="slider-label">'+lab+'</span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+(st||1)+'" value="'+val+'" style="--range-progress:'+Math.max(0,Math.min(100,(val-min)/(max-min)*100))+'%" aria-label="'+lab+'"><output id="'+id+'v" class="slider-value">'+val+'</output><span class="slider-unit">'+(un||'')+'</span></div>';
  el.innerHTML=(cust?'<div style="margin:4px 0">Name <input id="nm" value="'+cur.name+'" maxlength="16" style="font:inherit;background:#fff2;color:inherit;border:0;padding:3px 6px"> Alliance <select id="al">'+o(['Red','Blue'],cur.al==='b'?'Blue':'Red')+'</select></div>':'')
   +sl('spd','Speed (ft/s)',2,14,cur.st[0],.1)+sl('rate','Reload time after each volley (s)',.25,3.5,cur.st[2],.05)
   +(cust?sl('len','Length (in, max 18)',8,18,cur.L)+sl('wid','Width (in, max 18)',8,18,cur.W)+sl('hgt','Height (in, max 18)',8,18,cur.H)+sl('cap','Max capacity',1,6,cur.cap)
@@ -417,7 +534,7 @@ function renderEditor(el,cur,onChange){const cust=!!cur.cust,o=(a,v)=>a.map(x=>'
    +sl('hh','Shot height (ft)',4.5,9,cur.h,.1)+sl('pw','Shot power (%)',70,110,cur.pw)+sl('pa','Accuracy (%)',50,100,cur.pa)
    +'<div style="margin:4px 0"><label><input type="checkbox" id="nec"'+(cur.nectar?' checked':'')+'> Can shoot nectar</label> Color <input type="color" id="col" value="'+hx(cur.col)+'"> Extras <select id="dec">'+o(['none','spikes','wings','fin'],cur.deco)+'</select></div>'
    :'<p>'+cur.name+' preset'+(cur.num?', modeled on team '+cur.num:'')+'. Drag the sliders to tune it.</p>');
- const bind=(id,fn,re)=>{const e=el.querySelector('#'+id);if(!e)return;e.oninput=e.onchange=ev=>{fn(ev.target);const v=el.querySelector('#'+id+'v');if(v)v.textContent=ev.target.value;if(re)renderEditor(el,cur,onChange);onChange()}};
+ const bind=(id,fn,re)=>{const e=el.querySelector('#'+id);if(!e)return;e.oninput=e.onchange=ev=>{fn(ev.target);if(ev.target.type==='range'){const pct=(+ev.target.value-(+ev.target.min))/(+ev.target.max-(+ev.target.min))*100;ev.target.style.setProperty('--range-progress',Math.max(0,Math.min(100,pct))+'%')}const v=el.querySelector('#'+id+'v');if(v)v.textContent=ev.target.value;if(re)renderEditor(el,cur,onChange);onChange()}};
  bind('spd',t=>cur.st[0]=+t.value);bind('rate',t=>cur.st[2]=+t.value);
  if(cust){bind('nm',t=>cur.name=t.value||'Custom');bind('al',t=>cur.al=t.value==='Blue'?'b':'r');bind('len',t=>cur.L=+t.value);bind('wid',t=>cur.W=+t.value);bind('hgt',t=>cur.H=+t.value);bind('cap',t=>cur.cap=+t.value);bind('drv',t=>cur.drv=t.value);bind('sid',t=>cur.dbl=t.value==='Double sided');
   bind('nsh',t=>cur.ns=+t.value);bind('tur',t=>cur.turret=t.value==='Yes',1);bind('fst',t=>cur.fast=t.value==='Fast');bind('dz',t=>cur.dz=+t.value);bind('hh',t=>cur.h=+t.value);bind('pw',t=>cur.pw=+t.value);bind('pa',t=>cur.pa=+t.value);
@@ -427,13 +544,15 @@ function showTitle(){phase='menu';$('ov').style.display='flex';
  $('card').innerHTML=`<canvas id="bee" width="66" height="54" style="position:static;width:132px;height:108px"></canvas><h1>BIOBUZZ SIM</h1><p>Realistic BioBuzz sim where you can create new bots or play with preset bots.</p><p class="blink">PRESS ANY BUTTON TO CONTINUE</p>`;drawBee();
  const gpi=setInterval(()=>{const g=pad();if(g&&g.buttons.some(b=>b.pressed))go()},100),go=()=>{clearInterval(gpi);removeEventListener('keydown',go);removeEventListener('pointerdown',go);showMode()};
  setTimeout(()=>{addEventListener('keydown',go);addEventListener('pointerdown',go)},300)}
-function showMode(){phase='menu';clearCar();setOv('');robots.forEach(r=>r.m.visible=true);
+function showMode(){phase='menu';mode='full';clearCar();setOv('');robots.forEach(r=>r.m.visible=true);
  $('card').innerHTML='<h1>SELECT MODE</h1><div style="display:grid;gap:12px"><button data-m="solo">PRACTICE (NO TIME LIMIT)</button><button data-m="full">FULL MATCH VS AI</button><button data-m="cust">ROBOT CUSTOMIZER</button></div><p>Background: <button class="g" data-e="gym">Gym</button> <button class="g" data-e="space">Space</button></p>';
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;mode=m==='cust'?'full':m;if(m==='cust')showBuild(newCustom(),true);else showSelect()});
- document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>setEnv(b.dataset.e))}
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=e=>setEnv(e.currentTarget.dataset.e))}
+
 showTitle();
 addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(phase==='auto'||phase==='tele'){const p=robots[0];if(e.code==='Space'&&!p.align)launch(p);if(e.code==='KeyE')place(p)}if(e.code==='KeyC')toggleView();if(e.code==='KeyP'||e.code==='Escape')pauseGame()});
 addEventListener('keyup',e=>keys[e.code]=false);$('bp').onclick=pauseGame;$('bq').onclick=quitGame;$('bv').onclick=toggleView;setEnv('gym');
 reset();robots.forEach(r=>r.m.position.set(r.x,0,r.z));loop();
+
 </script></body></html>
