@@ -485,7 +485,7 @@ function quitGame(){paused=false;$('bp').textContent='Pause';showMode()}
 function pads(){const g=pad();if(!g||(phase!=='auto'&&phase!=='tele'))return;const b=i=>g.buttons[i]&&g.buttons[i].pressed,p=robots[0],a=b(7)||b(0),c=b(2)||b(1),y=b(3);
  if(a&&!gl.a&&!p.align)launch(p);if(c&&!gl.c)place(p);if(y&&!gl.y)toggleView();gl.a=a;gl.c=c;gl.y=y}
 function rig(dt){const mp=phase==='menu',pov=cm==='pov'&&!mp&&phase!=='end',k=Math.min(1,dt*3),me=robots[0],sg=me&&me.t==='b'?-1:1;
- const mobileCast=matchMedia('(pointer:coarse)').matches&&['count','auto','trans','tele'].includes(phase);if(mobileCast)cm='cast';cam.position.lerp(mp?V(0,6.5,10.5):pov?V(-9.3*sg,3.6,0):mobileCast?V(0,11.8,10.8):V(0,15.5,13.5),k);look.lerp(mp?V(0,.9,3.2):pov?V(0,.5,0):mobileCast?V(0,.7,.3):V(0,0,.6),Math.min(1,dt*6));
+ const mobileCast=matchMedia('(pointer:coarse)').matches&&['count','auto','trans','tele'].includes(phase);if(mobileCast)cm='cast';cam.position.lerp(mp?V(0,6.5,10.5):pov?V(-9.3*sg,3.6,0):mobileCast?V(0,18.5,17.5):V(0,15.5,13.5),k);look.lerp(mp?V(0,.9,3.2):pov?V(0,.5,0):mobileCast?V(0,.7,.3):V(0,0,.6),Math.min(1,dt*6));
  cam.lookAt(look);  // always aim at the field
  const f=(pov?62:48)+(cam.aspect<1.4?20:0);if(Math.abs(cam.fov-f)>.1){cam.fov+=(f-cam.fov)*k;cam.updateProjectionMatrix()}
  const t=clock.elapsedTime;crowd.forEach((c,i)=>c.position.y=c.userData.y+(phase==='tele'||phase==='auto'?Math.abs(Math.sin(t*4+i*1.7))*.12:0))}
