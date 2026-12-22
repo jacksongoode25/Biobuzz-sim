@@ -53,11 +53,27 @@ button,input,select,textarea{font-family:'Press Start 2P','Courier New',monospac
 #bot{font-size:8px;border-radius:0;border:3px solid #c8961a}#toast{font-size:11px}
 .blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
 #btns{position:absolute;right:10px;bottom:10px;display:none;gap:6px}
+/* Touch driving controls are enabled only on phone/tablet style devices. */
+#touchControls{display:none;position:absolute;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;z-index:8;pointer-events:none;align-items:flex-end;justify-content:space-between;padding:0 14px;gap:12px;touch-action:none}
+.touch-stick-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:auto}
+.touch-caption{font-size:7px;color:#fff0a8;text-shadow:0 2px 4px #000}
+.touch-stick{width:clamp(104px,25vw,142px);height:clamp(104px,25vw,142px);border:3px solid #fff0a8;background:#16181cbb;box-shadow:0 0 0 3px #c8961a;position:relative;border-radius:50%;touch-action:none}
+.touch-knob{position:absolute;left:50%;top:50%;width:42%;height:42%;transform:translate(-50%,-50%);border:3px solid #fff0a8;background:#f2c230dd;border-radius:50%;pointer-events:none}
+.touch-actions{display:flex;flex-direction:column;gap:10px;pointer-events:auto;align-items:center}
+.touch-action{width:clamp(76px,19vw,104px);height:clamp(48px,12vw,64px);padding:5px!important;margin:0!important;font-size:8px!important;line-height:1.5;border:3px solid #fff0a8!important;box-shadow:0 4px 0 #c8961a;border-radius:0!important;touch-action:none;user-select:none;-webkit-user-select:none}
+.touch-action.active{background:#fff0a8;transform:translateY(2px)}
+@media (pointer:coarse) and (hover:none){#touchControls{display:flex}#bot{bottom:calc(env(safe-area-inset-bottom,0px) + 142px);font-size:7px;padding:6px 8px}#btns{bottom:calc(env(safe-area-inset-bottom,0px) + 145px)}#hud{transform:translateX(-50%) scale(.82);transform-origin:top center}}
+
 #ov.side{background:none;pointer-events:none;align-items:flex-end;justify-content:flex-start;padding-left:0}#ov.side #card{pointer-events:auto;max-width:380px;max-height:78vh;margin:10px}
 </style></head><body>
 <div id="hud"><div id="sr">0</div><div id="mid"><b id="ph">READY</b><span id="tm">2:30</span></div><div id="sb">0</div></div>
 <div id="toast"></div>
 <div id="btns"><button class="g" id="bv">View</button><button class="g" id="bp">Pause</button><button class="g" id="bq">Home</button></div>
+<div id="touchControls" aria-label="Touch driving controls">
+ <div class="touch-stick-wrap"><div class="touch-stick" id="moveStick" aria-label="Movement joystick"><div class="touch-knob" id="moveKnob"></div></div><div class="touch-caption">MOVE</div></div>
+ <div class="touch-actions"><button class="touch-action" id="touchIntake" type="button">INTAKE</button><button class="touch-action" id="touchShoot" type="button">SHOOT</button></div>
+ <div class="touch-stick-wrap"><div class="touch-stick" id="turnStick" aria-label="Turning joystick"><div class="touch-knob" id="turnKnob"></div></div><div class="touch-caption">TURN</div></div>
+</div>
 <div id="bot">Carrying (hold J to intake)<div id="dots"></div>Hive cell<div id="bar"><i></i></div></div>
 <div id="ov"><div id="card"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -316,8 +332,8 @@ function tip(h){if(h.tipping)return;h.tipping=true;h.tp=0;h.dumped=false;h.roll=
 function step(dt){
  for(const r of robots){r.cd-=dt;
   if(phase==='auto'||phase==='tele'){
-   if(r.human&&!(phase==='auto'&&r.auto)){let ix=(keys.KeyD?1:0)-(keys.KeyA?1:0),iy=(keys.KeyW?1:0)-(keys.KeyS?1:0);const g=pad();if(g){ix+=dead(g.axes[0]);iy-=dead(g.axes[1])}
-   r.a+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0)-(g?dead(g.axes[2]):0))*6*dt;{const sg=r.t==='r'?1:-1;drive(r,cm==='pov'?iy*sg:ix,cm==='pov'?ix*sg:-iy,r.sp,dt,true)}r.intake=keys.KeyJ||!!(g&&g.buttons[6]&&g.buttons[6].pressed);if(r.align&&(keys.Space||(g&&g.buttons[7]&&g.buttons[7].pressed)))alignFire(r,dt)}
+   if(r.human&&!(phase==='auto'&&r.auto)){let ix=(keys.KeyD?1:0)-(keys.KeyA?1:0),iy=(keys.KeyW?1:0)-(keys.KeyS?1:0);const g=pad();if(g){ix+=dead(g.axes[0]);iy-=dead(g.axes[1])}ix+=touchMove.x;iy+=touchMove.y;
+   r.a+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0)-(g?dead(g.axes[2]):0)+touchTurn)*6*dt;{const sg=r.t==='r'?1:-1;drive(r,cm==='pov'?iy*sg:ix,cm==='pov'?ix*sg:-iy,r.sp,dt,true)}r.intake=keys.KeyJ||!!(g&&g.buttons[6]&&g.buttons[6].pressed)||touchIntake;if(r.align&&(keys.Space||(g&&g.buttons[7]&&g.buttons[7].pressed)||touchShoot))alignFire(r,dt);else if(!r.align&&(keys.Space||touchShoot))launch(r)}
    else if(r.human)runProg(r,dt);else if(phase==='auto'&&r.autoP)runProg(r,dt,r.autoP);else ai(r,dt);
    if(phase==='auto'&&Math.abs(r.x)<5)r.left=true;
    collect(r,dt)}
@@ -549,6 +565,12 @@ function showMode(){phase='menu';mode='full';clearCar();setOv('');robots.forEach
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;mode=m==='cust'?'full':m;if(m==='cust')showBuild(newCustom(),true);else showSelect()});
  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=e=>setEnv(e.currentTarget.dataset.e))}
 
+const touchMove={x:0,y:0};let touchTurn=0,touchIntake=false,touchShoot=false;
+function bindStick(id,knobId,kind){const base=$(id),knob=$(knobId);if(!base||!knob)return;let active=null;function update(e){const b=base.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,lim=b.width*.34,dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy)||1,k=Math.min(1,lim/len),nx=dx*k,ny=dy*k;knob.style.left=`calc(50% + ${nx}px)`;knob.style.top=`calc(50% + ${ny}px)`;if(kind==='move'){touchMove.x=nx/lim;touchMove.y=-ny/lim}else touchTurn=Math.max(-1,Math.min(1,nx/lim));}
+ base.addEventListener('pointerdown',e=>{e.preventDefault();active=e.pointerId;base.setPointerCapture(active);update(e)});base.addEventListener('pointermove',e=>{if(e.pointerId===active){e.preventDefault();update(e)}});function release(e){if(e.pointerId!==active)return;active=null;knob.style.left='50%';knob.style.top='50%';if(kind==='move'){touchMove.x=0;touchMove.y=0}else touchTurn=0}base.addEventListener('pointerup',release);base.addEventListener('pointercancel',release)}
+bindStick('moveStick','moveKnob','move');bindStick('turnStick','turnKnob','turn');
+function bindHold(id,set){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();set(true);el.classList.add('active');el.setPointerCapture(e.pointerId)});const off=()=>{set(false);el.classList.remove('active')};el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('lostpointercapture',off)}
+bindHold('touchIntake',v=>touchIntake=v);bindHold('touchShoot',v=>touchShoot=v);
 showTitle();
 addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(phase==='auto'||phase==='tele'){const p=robots[0];if(e.code==='Space'&&!p.align)launch(p);if(e.code==='KeyE')place(p)}if(e.code==='KeyC')toggleView();if(e.code==='KeyP'||e.code==='Escape')pauseGame()});
